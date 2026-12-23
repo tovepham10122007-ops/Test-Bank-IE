@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Kinh Tế Quốc Tế — Krugman 12e Test Bank</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- PDF.js v3.11.174 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Mobile Sidebar Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button id="btnMobileSidebar" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Mở danh mục chương">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          K12
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Ôn Thi Kinh Tế Quốc Tế — Krugman 12e
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+            International Economics: Theory &amp; Policy (Krugman, Obstfeld, Melitz)
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Mode Toggle -->
+        <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button id="btnModePractice" onclick="switchAppMode('practice')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm">
+            📖 Chế độ ôn tập
+          </button>
+          <button id="btnModeExam" onclick="switchAppMode('exam')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+            ⏱️ Thi thử
+          </button>
+        </div>
+
+        <!-- Prominent PDF Importer Button -->
+        <button onclick="openPdfModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-[0.98]">
+          <span>📂</span>
+          <span class="hidden md:inline">Nạp toàn bộ file PDF Test Bank (270 trang / Ch. 1–22)</span>
+          <span class="md:hidden">Nạp PDF (270tr)</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="btnDarkMode" onclick="toggleDarkMode()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Chuyển giao diện Sáng / Tối">
+          <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== STICKY REAL-TIME STATS BAR ==================== -->
+    <div id="statsBar" class="bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <!-- Scope toggle + Counters -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <button id="btnStatsScope" onclick="toggleStatsScope()" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-200 dark:hover:bg-indigo-900 transition" title="Bấm để chuyển giữa thống kê Bộ lọc hiện tại và Toàn bộ ngân hàng câu hỏi">
+              Đang xem: Bộ lọc hiện tại
+            </button>
+            <span class="text-slate-600 dark:text-slate-300">
+              Tổng: <strong id="statTotal" class="text-slate-900 dark:text-white">0</strong>
+            </span>
+            <span class="text-slate-600 dark:text-slate-300">
+              Đã làm: <strong id="statAnswered" class="text-indigo-600 dark:text-indigo-400">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 font-semibold">
+              ✓ Đúng: <span id="statCorrect">0</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 font-semibold">
+              ✕ Sai: <span id="statWrong">0</span>
+            </span>
+          </div>
+
+          <!-- Accuracy & Streak -->
+          <div class="flex items-center gap-3">
+            <span class="text-slate-600 dark:text-slate-300">
+              Độ chính xác: <strong id="statAccuracy" class="text-slate-900 dark:text-white">0%</strong>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold" title="Chuỗi trả lời đúng liên tiếp">
+              🔥 Chuỗi: <span id="statStreak">0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Dual-color Progress Bar (Green = Correct, Red = Wrong) -->
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+          <div id="barCorrect" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          <div id="barWrong" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex gap-6 relative">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- ==================== LEFT SIDEBAR (PRACTICE MODE) ==================== -->
+    <aside id="practiceSidebar" class="fixed lg:static inset-y-0 left-0 z-50 lg:z-auto w-80 max-w-[85vw] lg:w-72 xl:w-80 shrink-0 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent p-4 lg:p-0 overflow-y-auto lg:overflow-visible transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shadow-xl lg:shadow-none">
+      <div class="flex items-center justify-between lg:hidden mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+        <span class="font-bold text-slate-900 dark:text-white">Bộ lọc &amp; Chương</span>
+        <button onclick="closeMobileSidebar()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Search & Quick Actions Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+          <div class="relative">
+            <input id="searchInput" type="text" placeholder="Tìm kiếm từ khóa (tiếng Anh)..." class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button id="btnClearSearch" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-slate-400 hover:text-slate-600 text-sm">✕</button>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="quickFilterWrong()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition text-center">
+              🔁 Làm lại câu sai
+            </button>
+            <button onclick="shuffleFiltered()" class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition text-center">
+              🔀 Xáo trộn thứ tự
+            </button>
+          </div>
+
+          <!-- Dropdown Filters -->
+          <div class="grid grid-cols-1 gap-2 pt-1">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Loại câu hỏi</label>
+              <select id="filterType" onchange="applyFilters()" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="all">Tất cả loại câu</option>
+                <option value="mcq">Trắc nghiệm (MCQ)</option>
+                <option value="essay">Tự luận (Essay)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Độ khó</label>
+                <select id="filterDifficulty" onchange="applyFilters()" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="all">Tất cả</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Difficult">Difficult</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Trạng thái</label>
+                <select id="filterStatus" onchange="applyFilters()" class="w-full px-2.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="all">Tất cả</option>
+                  <option value="unanswered">Chưa làm</option>
+                  <option value="wrong">Làm sai</option>
+                  <option value="correct">Làm đúng</option>
+                  <option value="flagged">Đánh dấu sao ⭐</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter List Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Danh sách Chương</h2>
+            <span id="chapterCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">8 chương</span>
+          </div>
+          <div id="chapterList" class="space-y-1.5 max-h-[42vh] overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Reset Progress Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm space-y-2">
+          <button onclick="confirmResetChapter()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            ↺ Reset tiến độ chương này
+          </button>
+          <button onclick="confirmResetAll()" class="w-full py-2 px-3 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-900 transition">
+            🗑️ Reset toàn bộ tiến độ
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ========== PRACTICE MODE VIEW ========== -->
+      <section id="practiceView" class="space-y-4">
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center shadow-sm">
+          <div class="text-4xl mb-3">🔍</div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Không tìm thấy câu hỏi nào</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Thử thay đổi bộ lọc trạng thái, độ khó hoặc từ khóa tìm kiếm.</p>
+          <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Xóa bộ lọc hiện tại
+          </button>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="questionCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden fade-in">
+          <!-- Card Header -->
+          <div class="px-4 sm:px-6 py-3.5 bg-slate-50/70 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qCounterBadge" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">
+                Câu 1 / 76
+              </span>
+              <span id="qChapterBadge" class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+                Ch. 1 • 1.1
+              </span>
+              <span id="qDifficultyBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+                Easy
+              </span>
+              <span id="qTypeBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
+                Trắc nghiệm
+              </span>
+            </div>
+
+            <!-- Flag / Bookmark Button -->
+            <button id="btnFlagQuestion" onclick="toggleFlagCurrent()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/20" title="Đánh dấu sao (Phím F)">
+              <span id="flagIcon">☆</span>
+              <span id="flagText">Đánh dấu sao</span>
+            </button>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-4 sm:p-6 space-y-5">
+            <!-- Question Text (Original English) -->
+            <div id="qText" class="text-base sm:text-lg font-medium text-slate-900 dark:text-slate-50 leading-relaxed whitespace-pre-line">
+              <!-- Question text rendered here -->
+            </div>
+
+            <!-- MCQ Options Container -->
+            <div id="mcqOptionsContainer" class="space-y-2.5">
+              <!-- Options rendered here -->
+            </div>
+
+            <!-- Essay Container -->
+            <div id="essayContainer" class="hidden space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+                  Nhập câu trả lời luyện tập của bạn (tùy chọn):
+                </label>
+                <textarea id="essayInput" rows="4" oninput="saveEssayDraft()" placeholder="Type your practice answer here..." class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="btnToggleModelAnswer" onclick="toggleModelAnswer()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm">
+                  👁️ Xem đáp án mẫu
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                  <button id="btnEssayCorrect" onclick="gradeEssay(true)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition">
+                    ✅ Đã nắm vững
+                  </button>
+                  <button id="btnEssayWrong" onclick="gradeEssay(false)" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+                    ❌ Cần ôn lại
+                  </button>
+                </div>
+              </div>
+
+              <!-- Model Answer Box -->
+              <div id="modelAnswerBox" class="hidden p-4 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-1.5 fade-in">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                  Đáp án mẫu (Model Answer)
+                </div>
+                <div id="modelAnswerText" class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line"></div>
+              </div>
+            </div>
+
+            <!-- Instant Feedback Banner (MCQ & Essay) -->
+            <div id="feedbackBanner" class="hidden p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 fade-in">
+              <div id="feedbackText" class="text-sm font-semibold"></div>
+              <button onclick="retryCurrentQuestion()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 border border-current/20 transition">
+                ↺ Thử lại câu này
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Footer Navigation -->
+          <div class="px-4 sm:px-6 py-3.5 bg-slate-50/70 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <button id="btnPrevQ" onclick="prevQuestion()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">
+              ← Câu trước
+            </button>
+            <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400 dark:text-slate-500">
+              <span>Phím tắt:</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">A-E</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">← →</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-mono">F</kbd>
+            </div>
+            <button id="btnNextQ" onclick="nextQuestion()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 transition shadow-sm">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Question Grid Navigator -->
+        <div id="questionGridCard" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Bảng điều hướng câu hỏi (<span id="gridCount">0</span> câu)
+            </h3>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Đúng</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Sai</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Đánh dấu</span>
+            </div>
+          </div>
+          <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 lg:grid-cols-14 gap-1.5 max-h-56 overflow-y-auto pr-1">
+            <!-- Numbered tiles rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MOCK EXAM MODE VIEW ========== -->
+      <section id="examView" class="hidden space-y-5">
+        <!-- Exam Setup Screen -->
+        <div id="examSetupScreen" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm max-w-3xl mx-auto space-y-6">
+          <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              ⏱️ Thiết lập bài Thi thử (Mock Exam)
+            </h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Chọn chương, số lượng câu trắc nghiệm ngẫu nhiên và thời gian làm bài. Kết quả sẽ được chấm sau khi nộp bài.
+            </p>
+          </div>
+
+          <!-- Select Chapters -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">Chọn chương đưa vào đề thi:</label>
+              <div class="flex gap-2">
+                <button onclick="selectAllExamChapters(true)" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Chọn tất cả</button>
+                <span class="text-slate-300">|</span>
+                <button onclick="selectAllExamChapters(false)" class="text-xs font-semibold text-slate-500 hover:underline">Bỏ chọn</button>
+              </div>
+            </div>
+            <div id="examChapterCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Question Count & Time -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Số lượng câu hỏi (Trắc nghiệm)</label>
+              <select id="examNumQuestions" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="10">10 câu (Nhanh)</option>
+                <option value="20" selected>20 câu (Tiêu chuẩn)</option>
+                <option value="40">40 câu (Giữa kỳ)</option>
+                <option value="60">60 câu (Cuối kỳ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Thời gian làm bài (phút)</label>
+              <select id="examDuration" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="10">10 phút</option>
+                <option value="20" selected>20 phút</option>
+                <option value="40">40 phút</option>
+                <option value="60">60 phút</option>
+                <option value="90">90 phút</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 flex items-center justify-between gap-3">
+            <span id="examAvailableInfo" class="text-xs text-slate-500 dark:text-slate-400"></span>
+            <button onclick="startMockExam()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition active:scale-[0.98]">
+              🚀 Bắt đầu làm bài thi
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Exam Screen -->
+        <div id="examActiveScreen" class="hidden space-y-4">
+          <!-- Exam Header Bar -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-sm font-bold" id="examProgressBadge">
+                Câu 1 / 20
+              </span>
+              <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Đã chọn: <strong id="examAnsweredCount" class="text-slate-900 dark:text-white">0</strong>
+              </span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div id="examTimerDisplay" class="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-mono font-bold text-sm">
+                20:00
+              </div>
+              <button onclick="confirmSubmitExam()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">
+                Nộp bài
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Question Card -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span id="examQMeta" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800"></span>
+            </div>
+            <div id="examQText" class="text-base sm:text-lg font-medium text-slate-900 dark:text-white leading-relaxed whitespace-pre-line"></div>
+            <div id="examOptionsContainer" class="space-y-2.5"></div>
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <button id="btnExamPrev" onclick="examPrev()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition">
+                ← Câu trước
+              </button>
+              <button id="btnExamNext" onclick="examNext()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 transition">
+                Câu tiếp →
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Navigator Grid -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Danh sách câu trong đề</div>
+            <div id="examGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Exam Results Screen -->
+        <div id="examResultsScreen" class="hidden space-y-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm text-center space-y-4">
+            <div class="text-4xl">🏆</div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Kết quả bài Thi thử</h2>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+              <div class="px-5 py-3 rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Điểm số</div>
+                <div id="resScore" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0 / 20</div>
+              </div>
+              <div class="px-5 py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Độ chính xác</div>
+                <div id="resPercent" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+              </div>
+              <div class="px-5 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Thời gian làm</div>
+                <div id="resTimeUsed" class="text-2xl font-extrabold text-slate-800 dark:text-slate-100">00:00</div>
+              </div>
+            </div>
+
+            <!-- Chapter Breakdown -->
+            <div class="text-left max-w-2xl mx-auto pt-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Phân tích theo từng Chương</h3>
+              <div id="resChapterBreakdown" class="space-y-2"></div>
+            </div>
+
+            <div class="pt-4 flex flex-wrap justify-center gap-3">
+              <button onclick="resetExamToSetup()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">
+                🔄 Làm đề thi mới
+              </button>
+              <button onclick="toggleExamReviewWrongOnly()" id="btnToggleReviewWrong" class="px-5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-sm font-bold hover:bg-rose-100 transition">
+                Chỉ xem câu làm sai
+              </button>
+            </div>
+          </div>
+
+          <!-- Detailed Review List -->
+          <div id="examReviewList" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== PDF IMPORTER & DATA MODAL ==================== -->
+  <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-xl w-full overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          📂 Nạp toàn bộ PDF Test Bank &amp; Quản lý dữ liệu
+        </h3>
+        <button onclick="closePdfModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Current Dataset Status -->
+        <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200 flex items-center justify-between gap-2">
+          <div>
+            <strong>Bộ câu hỏi hiện tại:</strong> <span id="modalDatasetStatus">76 câu mặc định (Ch. 1–8)</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-200/70 dark:bg-indigo-800 text-[11px] font-bold" id="modalStorageBadge">IndexedDB</span>
+        </div>
+
+        <!-- Drag & Drop PDF Zone -->
+        <div id="pdfDropZone" class="border-2 border-dashed border-indigo-300 dark:border-indigo-700 rounded-2xl p-6 text-center bg-slate-50 dark:bg-slate-800/50 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30 transition cursor-pointer" onclick="document.getElementById('pdfFileInput').click()">
+          <input type="file" id="pdfFileInput" accept="application/pdf" class="hidden" onchange="handlePdfFileSelect(event)" />
+          <div class="text-3xl mb-2">📄</div>
+          <p class="text-sm font-bold text-slate-800 dark:text-slate-100">
+            Kéo thả file PDF Test Bank vào đây hoặc bấm để chọn
+          </p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Hỗ trợ file 270 trang: <code>Test-Bank-For-International-Economics-Theory-And-Policy-12th-Edition...pdf</code>
+          </p>
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-2">
+            Tự động lọc watermark Stuvia/Pearson, tách Chương 1–22, Trắc nghiệm &amp; Tự luận, lưu vĩnh viễn trong trình duyệt.
+          </p>
+        </div>
+
+        <!-- Parsing Progress Bar -->
+        <div id="pdfProgressBox" class="hidden space-y-2 p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between text-xs font-semibold">
+            <span id="pdfProgressText" class="text-indigo-600 dark:text-indigo-400">Đang khởi tạo PDF.js...</span>
+            <span id="pdfProgressPercent" class="text-slate-700 dark:text-slate-300">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="pdfProgressBar" class="h-full bg-indigo-600 transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- JSON Export / Import & Restore Default -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sao lưu &amp; Khôi phục</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button onclick="exportQuestionsJSON()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              ⬇️ Xuất file JSON
+            </button>
+            <button onclick="document.getElementById('jsonFileInput').click()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+              ⬆️ Nhập file JSON
+            </button>
+            <input type="file" id="jsonFileInput" accept="application/json" class="hidden" onchange="importQuestionsJSON(event)" />
+            <button onclick="confirmRestoreDefault()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 transition">
+              ↺ Khôi phục mặc định
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-5 space-y-4 fade-in">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white">Xác nhận</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Hủy
+        </button>
+        <button id="confirmOkBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Xác nhận
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. PRE-LOADED STARTER TEST BANK (76 AUTHENTIC VERBATIM QUESTIONS, CH. 1-8)
+    // =========================================================================
+    const DEFAULT_QUESTIONS = [
+      // --- CHAPTER 1 ---
+      { id: "c1-q1", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Easy", type: "mcq",
+        question: 'Historians of economic thought often describe ________ written by ________ and published in ________ as the first real exposition of an economic model.',
+        options: [
+          { letter: "A", text: '"Of the Balance of Trade"; David Hume; 1776' },
+          { letter: "B", text: '"Wealth of Nations"; David Hume; 1758' },
+          { letter: "C", text: '"Wealth of Nations"; Adam Smith; 1758' },
+          { letter: "D", text: '"Wealth of Nations"; Adam Smith; 1776' },
+          { letter: "E", text: '"Of the Balance of Trade"; David Hume; 1758' }
+        ], answer: "E" },
+      { id: "c1-q2", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Easy", type: "mcq",
+        question: "From 1960 to 2019",
+        options: [
+          { letter: "A", text: "the U.S. economy roughly tripled in size." },
+          { letter: "B", text: "U.S. imports roughly tripled in size." },
+          { letter: "C", text: "the share of U.S. trade in the global economy roughly tripled in size compared with the economy as a whole." },
+          { letter: "D", text: "U.S. imports roughly tripled as compared to U.S. exports." },
+          { letter: "E", text: "U.S. exports roughly tripled in size." }
+        ], answer: "C" },
+      { id: "c1-q3", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Easy", type: "mcq",
+        question: "The facts that U.S. imports and exports plunged in 2009 during the global economic crisis and in 2020 during the Covid-19 pandemic demonstrated the close links between",
+        options: [
+          { letter: "A", text: "world trade and the overall state of the world economy." },
+          { letter: "B", text: "crisis and unemployment." },
+          { letter: "C", text: "the pandemic and shortage of goods and services." },
+          { letter: "D", text: "the business cycle and trade policies." }
+        ], answer: "A" },
+      { id: "c1-q4", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Easy", type: "mcq",
+        question: "The United States is less dependent on trade than most other countries because",
+        options: [
+          { letter: "A", text: "the United States is a relatively large country with diverse resources." },
+          { letter: "B", text: 'the United States is a "Superpower."' },
+          { letter: "C", text: "the military power of the United States makes it less dependent on anything." },
+          { letter: "D", text: "the United States invests in many other countries." },
+          { letter: "E", text: "many countries invest in the United States." }
+        ], answer: "A" },
+      { id: "c1-q5", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Easy", type: "mcq",
+        question: "An important insight of international economics is that when countries sell goods and services to each other,",
+        options: [
+          { letter: "A", text: "the exchange is almost always mutually beneficial." },
+          { letter: "B", text: "one country always benefits at the expense of the other." },
+          { letter: "C", text: "it only benefits the low wage country." },
+          { letter: "D", text: "it only benefits the high wage country." },
+          { letter: "E", text: "it is almost never beneficial to both countries." }
+        ], answer: "A" },
+      { id: "c1-q6", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Moderate", type: "mcq",
+        question: "Which of the following statements is NOT TRUE?",
+        options: [
+          { letter: "A", text: "International trade will have no effects on income distribution." },
+          { letter: "B", text: "International trade may hurt particular groups within nations." },
+          { letter: "C", text: "International trade can adversely impact owners of resources that are specific to industries that compete with imports." },
+          { letter: "D", text: "International trade can alter the distribution of income between broad groups, such as workers and the owners of capital." }
+        ], answer: "A" },
+      { id: "c1-q7", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Easy", type: "mcq",
+        question: "The insight that patterns of trade are primarily determined by international differences in labor productivity was first proposed by",
+        options: [
+          { letter: "A", text: "David Ricardo." },
+          { letter: "B", text: "David Hume." },
+          { letter: "C", text: "Adam Smith." },
+          { letter: "D", text: "Eli Heckscher." },
+          { letter: "E", text: "Lerner and Samuelson." }
+        ], answer: "A" },
+      { id: "c1-q8", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Moderate", type: "mcq",
+        question: "International capital markets experience a kind of risk not faced in domestic capital markets, namely",
+        options: [
+          { letter: "A", text: '"economic meltdown" risk.' },
+          { letter: "B", text: "Flood and hurricane crisis risk." },
+          { letter: "C", text: "the risk of unexpected downgrading of assets by Standard and Poor." },
+          { letter: "D", text: "the risk of currency fluctuations." },
+          { letter: "E", text: "the risk of political upheaval." }
+        ], answer: "D" },
+      { id: "c1-q9", chapter: 1, chapterTitle: "Introduction", section: "1.2", difficulty: "Easy", type: "mcq",
+        question: "International economics can be divided into two broad sub-fields",
+        options: [
+          { letter: "A", text: "macro and micro." },
+          { letter: "B", text: "developed and less developed." },
+          { letter: "C", text: "monetary and barter." },
+          { letter: "D", text: "international trade and international money." },
+          { letter: "E", text: "static and dynamic." }
+        ], answer: "D" },
+      { id: "c1-q10", chapter: 1, chapterTitle: "Introduction", section: "1.1", difficulty: "Moderate", type: "essay",
+        question: "How are the patterns of international trade, that is the pattern of what different countries export and import, explained?",
+        options: [],
+        answer: "Climate explains why Brazil exports coffee. Natural resources explains why Saudi Arabia exports oil. More generally, differences in labor productivity and in the availability of land, labor, and capital within different countries explain patterns of trade. More recent research suggests that there is a significant random component involved, as well." },
+
+      // --- CHAPTER 2 ---
+      { id: "c2-q11", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.1", difficulty: "Easy", type: "mcq",
+        question: "Approximately what percent of all world production of goods and services is exported to other countries?",
+        options: [
+          { letter: "A", text: "10%" },
+          { letter: "B", text: "30%" },
+          { letter: "C", text: "50%" },
+          { letter: "D", text: "100%" },
+          { letter: "E", text: "90%" }
+        ], answer: "B" },
+      { id: "c2-q12", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.1", difficulty: "Easy", type: "mcq",
+        question: "The gravity model suggests that over time",
+        options: [
+          { letter: "A", text: "trade between neighboring countries will increase." },
+          { letter: "B", text: "trade between all countries will increase." },
+          { letter: "C", text: "world trade will eventually be swallowed by a black hole." },
+          { letter: "D", text: "the value of trade between two countries will be proportional to the product of the two countries' GDP." }
+        ], answer: "D" },
+      { id: "c2-q13", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.1", difficulty: "Moderate", type: "mcq",
+        question: "In general, which of the following do NOT tend to increase trade between two countries?",
+        options: [
+          { letter: "A", text: "linguistic and/or cultural affinity" },
+          { letter: "B", text: "historical ties" },
+          { letter: "C", text: "larger economies" },
+          { letter: "D", text: "mutual membership in preferential trade agreements" },
+          { letter: "E", text: "the existence of well controlled borders between countries" }
+        ], answer: "E" },
+      { id: "c2-q14", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.1", difficulty: "Easy", type: "mcq",
+        question: "We see that the Netherlands, Belgium, and Ireland trade considerably more with the United States than with many other countries.",
+        options: [
+          { letter: "A", text: "This is explained by the gravity model, since these are all large countries." },
+          { letter: "B", text: "This is explained by the gravity model, since these are all small countries." },
+          { letter: "C", text: "This fails to be consistent with the gravity model, since these are small countries." },
+          { letter: "D", text: "This fails to be consistent with the gravity model, since these are large countries." },
+          { letter: "E", text: "This is explained by the gravity model, since they do not share borders." }
+        ], answer: "C" },
+      { id: "c2-q15", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.2", difficulty: "Easy", type: "mcq",
+        question: "What caused the ratio of world exports to world GDP to fall sharply before World War I and not return to 1913 level until 1970s?",
+        options: [
+          { letter: "A", text: "Wars and protectionism." },
+          { letter: "B", text: "Natural disasters." },
+          { letter: "C", text: "Loss of interest among trading nations." },
+          { letter: "D", text: "Invention of railroad and steamship." },
+          { letter: "E", text: "Jets and Internet." }
+        ], answer: "A" },
+      { id: "c2-q16", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.2", difficulty: "Easy", type: "mcq",
+        question: "A situation where a final product goes through many production stages by different companies in different countries instead of being produced by one company in one country is called",
+        options: [
+          { letter: "A", text: "vertical disintegration." },
+          { letter: "B", text: "vertical integration." },
+          { letter: "C", text: "horizontal integration." },
+          { letter: "D", text: "horizontal disintegration." }
+        ], answer: "A" },
+      { id: "c2-q17", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.2", difficulty: "Easy", type: "mcq",
+        question: "In 2017, the biggest share of world trade is in",
+        options: [
+          { letter: "A", text: "manufactured goods." },
+          { letter: "B", text: "fuels and mining products." },
+          { letter: "C", text: "agricultural products." },
+          { letter: "D", text: "services." }
+        ], answer: "A" },
+      { id: "c2-q18", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.2", difficulty: "Easy", type: "mcq",
+        question: "When a service previously done within a country is shifted to a foreign location, the change is known as",
+        options: [
+          { letter: "A", text: "service outsourcing." },
+          { letter: "B", text: "location shifting." },
+          { letter: "C", text: "service outreaching." },
+          { letter: "D", text: "global transferring." }
+        ], answer: "A" },
+      { id: "c2-q19", chapter: 2, chapterTitle: "World Trade: An Overview", section: "2.1", difficulty: "Moderate", type: "essay",
+        question: "Canadian and Mexican economies combined are only as big as the economy of France, but they do 12 times as much trade of the United States. Using the gravity model, explain.",
+        options: [],
+        answer: "Based on the gravity model, Canada and Mexico are closer to the United States than France. In addition, they are also part of the US-Mexico-Canada Agreement (USMCA, previously known as NAFTA) and France is not." },
+
+      // --- CHAPTER 3 ---
+      { id: "c3-q20", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.1", difficulty: "Easy", type: "mcq",
+        question: "In order to produce winter roses, the U.S. economy must produce fewer of other things, such as computers. Such a trade-off is an example of",
+        options: [
+          { letter: "A", text: "opportunity cost." },
+          { letter: "B", text: "trade cost." },
+          { letter: "C", text: "sunk cost." },
+          { letter: "D", text: "production cost." }
+        ], answer: "A" },
+      { id: "c3-q21", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.1", difficulty: "Easy", type: "mcq",
+        question: "A country engaging in trade according to the principles of comparative advantage gains from trade because it",
+        options: [
+          { letter: "A", text: "is producing exports indirectly more efficiently than it could alternatively." },
+          { letter: "B", text: "is producing imports indirectly more efficiently than it could domestically." },
+          { letter: "C", text: "is producing exports using fewer labor units." },
+          { letter: "D", text: "is producing imports indirectly using fewer labor units." },
+          { letter: "E", text: "is producing exports while outsourcing services." }
+        ], answer: "B" },
+      { id: "c3-q22", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.1", difficulty: "Easy", type: "mcq",
+        question: "The Ricardian model attributes the gains from trade associated with the principle of comparative advantage result to",
+        options: [
+          { letter: "A", text: "differences in technology." },
+          { letter: "B", text: "differences in preferences." },
+          { letter: "C", text: "differences in labor productivity." },
+          { letter: "D", text: "differences in resources." },
+          { letter: "E", text: "gravity relationships among countries." }
+        ], answer: "C" },
+      { id: "c3-q23", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.2", difficulty: "Easy", type: "mcq",
+        question: "If a production possibilities frontier is a straight line, then production occurs under conditions of",
+        options: [
+          { letter: "A", text: "increasing opportunity costs." },
+          { letter: "B", text: "constant opportunity costs." },
+          { letter: "C", text: "decreasing opportunity costs." },
+          { letter: "D", text: "infinite opportunity costs." },
+          { letter: "E", text: "uncertain opportunity costs." }
+        ], answer: "B" },
+      { id: "c3-q24", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.2", difficulty: "Easy", type: "mcq",
+        question: "Assume a_LW and a_LC are the unit labor requirements in wine and cheese production, respectively. The opportunity cost of cheese in terms of wine is",
+        options: [
+          { letter: "A", text: "a_LC / a_LW" },
+          { letter: "B", text: "a_LW / a_LC" },
+          { letter: "C", text: "1 / a_LW" },
+          { letter: "D", text: "1 / a_LC" }
+        ], answer: "A" },
+      { id: "c3-q25", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.3", difficulty: "Easy", type: "mcq",
+        question: "Given Unit Labor Requirements — Home: Cloth = 10, Widgets = 20; Foreign: Cloth = 60, Widgets = 30. Which of the following is true?",
+        options: [
+          { letter: "A", text: "Neither country has a comparative advantage in cloth." },
+          { letter: "B", text: "Foreign has a comparative advantage in cloth." },
+          { letter: "C", text: "Home has a comparative advantage in both cloth and widgets." },
+          { letter: "D", text: "Home has a comparative advantage in cloth." },
+          { letter: "E", text: "Neither country has a comparative advantage in widgets." }
+        ], answer: "D" },
+      { id: "c3-q26", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.3", difficulty: "Moderate", type: "mcq",
+        question: "A nation engaging in trade according to the Ricardian model will find its consumption bundle",
+        options: [
+          { letter: "A", text: "inside its production possibilities frontier." },
+          { letter: "B", text: "on its production possibilities frontier." },
+          { letter: "C", text: "outside its production possibilities frontier." },
+          { letter: "D", text: "inside its trade-partner's production possibilities frontier." },
+          { letter: "E", text: "on its trade-partner's production possibilities frontier." }
+        ], answer: "C" },
+      { id: "c3-q27", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.3", difficulty: "Moderate", type: "mcq",
+        question: "Assume that labor is the only factor of production and that wages in the United States equal $20 per hour while wages in Japan are $10 per hour. Production costs would be lower in the United States as compared to Japan if",
+        options: [
+          { letter: "A", text: "U.S. labor productivity equaled 40 units per hour and Japan's 15 units per hour." },
+          { letter: "B", text: "U.S. labor productivity equaled 30 units per hour and Japan's 20 units per hour." },
+          { letter: "C", text: "U.S. labor productivity equaled 20 units per hour and Japan's 30 units per hour." },
+          { letter: "D", text: "U.S. labor productivity equaled 15 units per hour and Japan's 25 units per hour." },
+          { letter: "E", text: "U.S. labor productivity equaled 15 units per hour and Japan's 40 units per hour." }
+        ], answer: "A" },
+      { id: "c3-q28", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.7", difficulty: "Easy", type: "mcq",
+        question: "The growth of clothing exports originating in Bangladesh is the result of the",
+        options: [
+          { letter: "A", text: "high productivity of workers in Bangladesh." },
+          { letter: "B", text: "low wages in Bangladesh." },
+          { letter: "C", text: "low productivity of workers in other countries." },
+          { letter: "D", text: "low productivity of workers in Bangladesh in industries other than those that produce clothing for export." },
+          { letter: "E", text: "high wages in other countries." }
+        ], answer: "D" },
+      { id: "c3-q29", chapter: 3, chapterTitle: "Labor Productivity and Comparative Advantage: The Ricardian Model", section: "3.5", difficulty: "Moderate", type: "essay",
+        question: 'Explain the "stepped" shape of the relative demand for labor in a two-country, multiple-good Ricardian model.',
+        options: [],
+        answer: 'When we increase the wage rate of Home workers relative to Foreign workers, the relative demand for goods produced in Home will decline and the demand for Home labor will decline with it. In addition, the relative demand for Home labor will drop off abruptly whenever an increase in the relative Home wage makes a good cheaper to produce in Foreign. So the curve alternates between smooth downward sloping sections where the pattern of specialization does not change and "flats" where the relative demand shifts abruptly because of shifts in the pattern of specialization. These "flats" correspond to the relative wages that equal the ratio of Home to Foreign productivity for each of the goods.' },
+
+      // --- CHAPTER 4 ---
+      { id: "c4-q30", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Easy", type: "mcq",
+        question: "The Ricardian model of international trade demonstrates that trade can be mutually beneficial. Why, then, do governments restrict imports of some goods?",
+        options: [
+          { letter: "A", text: "The Ricardian model is often incorrect in its prediction that trade can be mutually beneficial." },
+          { letter: "B", text: "Import restrictions are the result of trade wars between hostile countries." },
+          { letter: "C", text: "Trade can have substantial effects on a country's distribution of income." },
+          { letter: "D", text: "Imports are only restricted when foreign-made goods do not meet domestic standards of quality." },
+          { letter: "E", text: "Restrictions on imports are intended to benefit domestic consumers." }
+        ], answer: "C" },
+      { id: "c4-q31", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Easy", type: "mcq",
+        question: "The specific factors model was developed by",
+        options: [
+          { letter: "A", text: "Adam Smith and David Ricardo." },
+          { letter: "B", text: "C.B. deMille and Gordon Willis." },
+          { letter: "C", text: "Paul Samuelson and Ronald Jones." },
+          { letter: "D", text: "Bill Clinton and Monica Lewinsky." },
+          { letter: "E", text: "Richard Nixon and Robert Kennedy." }
+        ], answer: "C" },
+      { id: "c4-q32", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Easy", type: "mcq",
+        question: "In the specific factors model, a country's production possibility frontier is ________ because of ________.",
+        options: [
+          { letter: "A", text: "a straight line; diminishing marginal returns" },
+          { letter: "B", text: "a curved line; diminishing marginal returns" },
+          { letter: "C", text: "a straight line; constant marginal returns" },
+          { letter: "D", text: "a curved line; constant marginal returns" },
+          { letter: "E", text: "a curved line; a limited supply of labor" }
+        ], answer: "B" },
+      { id: "c4-q33", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Easy", type: "mcq",
+        question: "The slope of a country's production possibility frontier with cloth measured on the horizontal and food measured on the vertical axis in the specific factors model is equal to ________ and it ________ as more cloth is produced.",
+        options: [
+          { letter: "A", text: "-MPLC/MPLF; becomes steeper" },
+          { letter: "B", text: "-MPLF/MPLC; becomes steeper" },
+          { letter: "C", text: "-MPLC/MPLF; is constant" },
+          { letter: "D", text: "-MPLF/MPLC; becomes flatter" },
+          { letter: "E", text: "-MPLF/MPLC; is constant" }
+        ], answer: "B" },
+      { id: "c4-q34", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Moderate", type: "mcq",
+        question: "In the specific factors model, a 5% increase in the price of food accompanied by a 5% increase in the price of cloth will cause wages to ________, the production of cloth to ________, and the production of food to ________.",
+        options: [
+          { letter: "A", text: "increase by more than 5%; increase; remain unchanged" },
+          { letter: "B", text: "increase by 5%; remain unchanged; remain unchanged" },
+          { letter: "C", text: "remain constant; decrease; decrease" },
+          { letter: "D", text: "remain constant; increase; increase" },
+          { letter: "E", text: "increase by less than 5%; decrease; increase" }
+        ], answer: "B" },
+      { id: "c4-q35", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Moderate", type: "mcq",
+        question: "In the specific factors model, a 5% increase in the price of food accompanied by a 10% increase in the price of cloth will cause ________ in the welfare of labor, ________ in the welfare of the fixed factor in the production of food, and ________ in the welfare of the fixed factor in the production of cloth.",
+        options: [
+          { letter: "A", text: "an ambiguous change; an increase; a decrease" },
+          { letter: "B", text: "a decrease; an ambiguous change; an ambiguous change" },
+          { letter: "C", text: "an ambiguous change; an ambiguous change; an ambiguous change" },
+          { letter: "D", text: "an ambiguous change; a decrease; an increase" },
+          { letter: "E", text: "an increase; a decrease; an increase" }
+        ], answer: "D" },
+      { id: "c4-q36", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.3", difficulty: "Easy", type: "mcq",
+        question: "In the specific factors model, the effects of trade on welfare are ________ for mobile factors, ________ for fixed factors used to produce the exported good, and ________ for fixed factors used to produce the imported good.",
+        options: [
+          { letter: "A", text: "ambiguous; positive; negative" },
+          { letter: "B", text: "positive; positive; positive" },
+          { letter: "C", text: "ambiguous; negative; positive" },
+          { letter: "D", text: "positive; ambiguous; ambiguous" },
+          { letter: "E", text: "negative; ambiguous; ambiguous" }
+        ], answer: "A" },
+      { id: "c4-q37", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.4", difficulty: "Moderate", type: "mcq",
+        question: "There is a bias in the political process against free trade because",
+        options: [
+          { letter: "A", text: "those who gain from free trade can't compensate those who lose." },
+          { letter: "B", text: "the gains from free trade cannot be measured." },
+          { letter: "C", text: "those who lose from free trade are better organized than those who gain." },
+          { letter: "D", text: "there is a high correlation between the volume of imports and the unemployment rate." },
+          { letter: "E", text: "foreign governments make large donations to U.S. political campaigns." }
+        ], answer: "C" },
+      { id: "c4-q38", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.5", difficulty: "Easy", type: "mcq",
+        question: "In the two-country model of international labor mobility",
+        options: [
+          { letter: "A", text: "the effect of migration is to cause real wages in the two countries to diverge." },
+          { letter: "B", text: "the long-run equilibrium global real wage is equal to the greater of the pre-migration wages in the two countries." },
+          { letter: "C", text: "labor has only limited international mobility." },
+          { letter: "D", text: "the long-run equilibrium global real wage is equal to the lesser of the pre-migration wages in the two countries." },
+          { letter: "E", text: "the effect of migration is to cause real wages in the two countries to converge." }
+        ], answer: "E" },
+      { id: "c4-q39", chapter: 4, chapterTitle: "Specific Factors and Income Distribution", section: "4.1", difficulty: "Easy", type: "essay",
+        question: "Why does trade have strong effects on the distribution of income?",
+        options: [],
+        answer: "First, resources cannot move immediately or without cost from one industry to another—a short-run consequence of trade. Second, industries differ in the factors of production they demand. A shift in the mix of goods a country produces will ordinarily reduce the demand for some factors of production while raising the demand for others—a long-run consequence of trade. While trade may benefit a nation as a whole, it often hurts significant groups within the country in the short run and potentially, but to a lesser extent, in the long run." },
+
+      // --- CHAPTER 5 ---
+      { id: "c5-q40", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.1", difficulty: "Easy", type: "mcq",
+        question: "In the Heckscher-Ohlin model, comparative advantage is influenced by the interaction between nations' resources, called ________, and the technology of production, called ________ used in the production of different goods.",
+        options: [
+          { letter: "A", text: "factor abundance; factor intensity" },
+          { letter: "B", text: "factor resources; factor technology" },
+          { letter: "C", text: "relative abundance; relative intensity" },
+          { letter: "D", text: "interactive resource; interactive technology" }
+        ], answer: "A" },
+      { id: "c5-q41", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.1", difficulty: "Moderate", type: "mcq",
+        question: "According to the Heckscher-Ohlin model, the source of comparative advantage is a country's",
+        options: [
+          { letter: "A", text: "factor endowments." },
+          { letter: "B", text: "technology." },
+          { letter: "C", text: "advertising." },
+          { letter: "D", text: "human capital." },
+          { letter: "E", text: "political system." }
+        ], answer: "A" },
+      { id: "c5-q42", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.1", difficulty: "Moderate", type: "mcq",
+        question: "In the 2-factor, 2-good Heckscher-Ohlin model, an influx of workers from across the border would",
+        options: [
+          { letter: "A", text: "move the point of production along the production possibility curve." },
+          { letter: "B", text: "shift the production possibility curve outward, and increase the production of both goods." },
+          { letter: "C", text: "shift the production possibility curve outward and decrease the production of the labor-intensive product." },
+          { letter: "D", text: "shift the production possibility curve outward and much larger in the direction of the labor-intensive product than in the direction of the capital-intensive product." },
+          { letter: "E", text: "shift the possibility curve outward and displace preexisting labor." }
+        ], answer: "D" },
+      { id: "c5-q43", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.2", difficulty: "Easy", type: "mcq",
+        question: "In terms of income distribution effects of international trade in the long run,",
+        options: [
+          { letter: "A", text: "owners of a country's abundant factors gain from trade, but owners of a country's scarce factors lose." },
+          { letter: "B", text: "owners of a country's abundant factors lose from trade, but owners of a country's scarce factors gain." },
+          { letter: "C", text: "both owners of a country's abundant factors and owners of a country's scarce factors lose from trade." },
+          { letter: "D", text: "both owners of a country's abundant factors and owners of a country's scarce factors gain from trade." }
+        ], answer: "A" },
+      { id: "c5-q44", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.2", difficulty: "Moderate", type: "mcq",
+        question: "Assume only two countries exist: Country A (Labor Force = 45, Capital Stock = 15) and Country B (Labor Force = 20, Capital Stock = 10). If good S is capital intensive, then following the Heckscher-Ohlin Theory",
+        options: [
+          { letter: "A", text: "country B will export good S." },
+          { letter: "B", text: "country A will export good S." },
+          { letter: "C", text: "both countries will export good S." },
+          { letter: "D", text: "trade will not occur between these two countries." },
+          { letter: "E", text: "both countries will import good S." }
+        ], answer: "A" },
+      { id: "c5-q45", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.2", difficulty: "Moderate", type: "mcq",
+        question: "Starting from an autarky (no-trade) situation with Heckscher-Ohlin model, if Country H is relatively labor abundant, then once trade begins",
+        options: [
+          { letter: "A", text: "wages should fall and rents should rise in H." },
+          { letter: "B", text: "wages and rents should fall in H." },
+          { letter: "C", text: "wages should rise and rents should fall in H." },
+          { letter: "D", text: "rent will be unchanged but wages will rise in H." },
+          { letter: "E", text: "wages and rents should rise in H." }
+        ], answer: "C" },
+      { id: "c5-q46", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.3", difficulty: "Easy", type: "mcq",
+        question: "The Leontief Paradox",
+        options: [
+          { letter: "A", text: "still accurately applies to today's pattern of U.S. international trade." },
+          { letter: "B", text: "refers to the fact that Leontief an American economist had a Russian name." },
+          { letter: "C", text: "refers to the finding that the U.S. produces outside its Edgeworth Box." },
+          { letter: "D", text: "refers to the finding that U.S. exports were more labor intensive than its imports." },
+          { letter: "E", text: "refers to the finding that U.S. exports were more capital intensive than its imports." }
+        ], answer: "D" },
+      { id: "c5-q47", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.3", difficulty: "Moderate", type: "mcq",
+        question: "The Case of the Missing Trade refers to",
+        options: [
+          { letter: "A", text: "the fact that world exports does not equal world imports." },
+          { letter: "B", text: "the fact that factor trade is less than predicted by the Heckscher-Ohlin theory." },
+          { letter: "C", text: "the fact that the Heckscher-Ohlin theory never applies to China-U.S. trade practices." },
+          { letter: "D", text: "the fact that the Heckscher-Ohlin theory predicts much less volume of trade than actually exists." }
+        ], answer: "B" },
+      { id: "c5-q48", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.3", difficulty: "Easy", type: "mcq",
+        question: "Which of the following empirical studies provided the most support for the Heckscher-Ohlin model?",
+        options: [
+          { letter: "A", text: "the study by Wassily Leontief" },
+          { letter: "B", text: "the study by Bowen, Leamer, and Sveikauskas" },
+          { letter: "C", text: "the study by David Ricardo" },
+          { letter: "D", text: "the study by Adam Smith" },
+          { letter: "E", text: "the study by Davis and Weinstein" }
+        ], answer: "E" },
+      { id: "c5-q49", chapter: 5, chapterTitle: "Resources and Trade: The Heckscher-Ohlin Model", section: "5.2", difficulty: "Moderate", type: "essay",
+        question: '"No country is abundant in everything." Discuss.',
+        options: [],
+        answer: "The concept of factor abundance is (like factor intensities) a relative concept. When we identify a country as being capital abundant, we mean that it has more capital per worker than does the other country. If one country has more capital per worker than another, it is an arithmetic impossibility that it also has more workers per unit of capital." },
+
+      // --- CHAPTER 6 ---
+      { id: "c6-q50", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.1", difficulty: "Easy", type: "mcq",
+        question: 'The meaning of "terms of trade" is',
+        options: [
+          { letter: "A", text: "the amount of exports sold by a country." },
+          { letter: "B", text: "the tariffs in place between two trading countries." },
+          { letter: "C", text: "the quantities of imports received in free trade." },
+          { letter: "D", text: "the price of a country's exports divided by the price of its imports." },
+          { letter: "E", text: "the price conditions bargained for in international markets." }
+        ], answer: "D" },
+      { id: "c6-q51", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.1", difficulty: "Easy", type: "mcq",
+        question: "If the ratio of price of cloth (PC) divided by the price of food (PF) increases in the international marketplace, then",
+        options: [
+          { letter: "A", text: "the terms of trade of food exporters will improve." },
+          { letter: "B", text: "the terms of trade of all countries will improve." },
+          { letter: "C", text: "the terms of trade of cloth exporters will worsen." },
+          { letter: "D", text: "all countries would be better off." },
+          { letter: "E", text: "the terms of trade of cloth exporters will improve." }
+        ], answer: "E" },
+      { id: "c6-q52", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.1", difficulty: "Moderate", type: "mcq",
+        question: "Suppose that a country experiences growth strongly biased toward its export, cloth,",
+        options: [
+          { letter: "A", text: "this will tend to leave the country's terms of trade unchanged." },
+          { letter: "B", text: "this will tend to improve the country's terms of trade." },
+          { letter: "C", text: "this will increase the price of cloth relative to the imported good." },
+          { letter: "D", text: "this will tend to worsen the terms of trade for the country's trading partner." },
+          { letter: "E", text: "this will tend to worsen the country's terms of trade." }
+        ], answer: "E" },
+      { id: "c6-q53", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.1", difficulty: "Easy", type: "mcq",
+        question: "The situation when export-biased growth by poor nations would worsen their terms of trade so much that they would be worse off than if they had not grown at all is called",
+        options: [
+          { letter: "A", text: "immiserizing growth." },
+          { letter: "B", text: "imbalanced growth." },
+          { letter: "C", text: "biased growth." },
+          { letter: "D", text: "balanced growth." },
+          { letter: "E", text: "unbiased growth." }
+        ], answer: "A" },
+      { id: "c6-q54", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.2", difficulty: "Easy", type: "mcq",
+        question: "If the U.S. (a large country) imposes a tariff on its imported good, this will tend to",
+        options: [
+          { letter: "A", text: "cause a deterioration of U.S. terms of trade." },
+          { letter: "B", text: "have no effect on terms of trade." },
+          { letter: "C", text: "improve the terms of trade of all countries." },
+          { letter: "D", text: "raise the world price of the good imported by the United States." },
+          { letter: "E", text: "improve the terms of trade of the United States." }
+        ], answer: "E" },
+      { id: "c6-q55", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.2", difficulty: "Moderate", type: "mcq",
+        question: "An export subsidy will cause the terms of trade of the ________ country to ________ and will ________ the country.",
+        options: [
+          { letter: "A", text: "importing; suffer; benefit" },
+          { letter: "B", text: "importing; improve; harm" },
+          { letter: "C", text: "exporting; suffer; harm" },
+          { letter: "D", text: "importing; suffer; harm" },
+          { letter: "E", text: "exporting; improve; benefit" }
+        ], answer: "C" },
+      { id: "c6-q56", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.3", difficulty: "Easy", type: "mcq",
+        question: "International borrowing and lending may be interpreted as one form of",
+        options: [
+          { letter: "A", text: "unrequited international transfers." },
+          { letter: "B", text: "aid to offset trade advantages." },
+          { letter: "C", text: "intertemporal trade." },
+          { letter: "D", text: "intermediate trade." },
+          { letter: "E", text: "trade in services." }
+        ], answer: "C" },
+      { id: "c6-q57", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.3", difficulty: "Easy", type: "mcq",
+        question: "Given r as the real interest rate on borrowing, the relative price of future consumption is",
+        options: [
+          { letter: "A", text: "1/(1 + r)" },
+          { letter: "B", text: "1/(1 - r)" },
+          { letter: "C", text: "(1 + r)" },
+          { letter: "D", text: "(1 - r)" }
+        ], answer: "A" },
+      { id: "c6-q58", chapter: 6, chapterTitle: "The Standard Trade Model", section: "6.3", difficulty: "Moderate", type: "essay",
+        question: "What is intertemporal comparative advantage?",
+        options: [],
+        answer: "Intertemporal comparative advantage arises when a country can produce goods for future consumption at a relatively low cost in terms of current consumption. Such a country can import investments (loans) from other countries with intertemporal comparative disadvantages at terms of trade that benefit both countries." },
+
+      // --- CHAPTER 7 ---
+      { id: "c7-q59", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.1", difficulty: "Easy", type: "mcq",
+        question: "If a firm's output more than doubles when all inputs are doubled, production is said to occur under conditions of",
+        options: [
+          { letter: "A", text: "intra-industry equilibrium." },
+          { letter: "B", text: "decreasing returns to scale." },
+          { letter: "C", text: "imperfect competition." },
+          { letter: "D", text: "increasing returns to scale." },
+          { letter: "E", text: "constant returns to scale." }
+        ], answer: "D" },
+      { id: "c7-q60", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.2", difficulty: "Moderate", type: "mcq",
+        question: "The existence of external economies of scale",
+        options: [
+          { letter: "A", text: "tends to result in large profits for each firm." },
+          { letter: "B", text: "may be associated with a perfectly competitive industry." },
+          { letter: "C", text: "cannot be associated with a perfectly competitive industry." },
+          { letter: "D", text: "tends to result in one huge monopoly." },
+          { letter: "E", text: "focuses more on individual firms than the industry as a whole." }
+        ], answer: "B" },
+      { id: "c7-q61", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.2", difficulty: "Easy", type: "mcq",
+        question: "Internal economies of scale arise when the cost per unit",
+        options: [
+          { letter: "A", text: "falls as the industry grows larger." },
+          { letter: "B", text: "remains constant over a broad range of output." },
+          { letter: "C", text: "rises as the industry grows larger." },
+          { letter: "D", text: "falls as the size of an individual firm grows larger." },
+          { letter: "E", text: "rises as the size of an individual firm grows larger." }
+        ], answer: "D" },
+      { id: "c7-q62", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.3", difficulty: "Easy", type: "mcq",
+        question: "A cluster of firms may be more efficient than an individual firm in isolation because it can take advantage of",
+        options: [
+          { letter: "A", text: "specialized suppliers, labor market pooling, and knowledge spillovers." },
+          { letter: "B", text: "specialized suppliers, government policies, geographical location." },
+          { letter: "C", text: "labor market pooling, tax policies, internal economies of scale." },
+          { letter: "D", text: "knowledge spillovers, network externalities, government support." }
+        ], answer: "A" },
+      { id: "c7-q63", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.3", difficulty: "Easy", type: "mcq",
+        question: "In presence of external economies of scale, given competition among producers, the downward-sloping average cost curve can be interpreted as",
+        options: [
+          { letter: "A", text: "a forward-falling supply curve." },
+          { letter: "B", text: "an upward-sloping supply curve." },
+          { letter: "C", text: "a horizontal supply curve." },
+          { letter: "D", text: "a vertical supply curve." }
+        ], answer: "A" },
+      { id: "c7-q64", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.4", difficulty: "Easy", type: "mcq",
+        question: "When costs fall with cumulative production over time rather than with the current rate of production, this is the case of",
+        options: [
+          { letter: "A", text: "dynamic increasing returns." },
+          { letter: "B", text: "dynamic decreasing returns." },
+          { letter: "C", text: "constant increasing returns." },
+          { letter: "D", text: "constant decreasing returns." }
+        ], answer: "A" },
+      { id: "c7-q65", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.4", difficulty: "Easy", type: "mcq",
+        question: "A learning curve relates ________ to ________ and is a case of ________ returns.",
+        options: [
+          { letter: "A", text: "unit cost; cumulative production; dynamic increasing" },
+          { letter: "B", text: "output per time period; long-run marginal cost; dynamic decreasing" },
+          { letter: "C", text: "output per time period; long-run marginal cost; dynamic increasing" },
+          { letter: "D", text: "unit cost; cumulative production; dynamic decreasing" },
+          { letter: "E", text: "labor productivity; education; increasing marginal" }
+        ], answer: "A" },
+      { id: "c7-q66", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.5", difficulty: "Easy", type: "mcq",
+        question: "The study of factors that influence economic interaction across space related to both interregional and international trade is referred to as",
+        options: [
+          { letter: "A", text: "accidents of history." },
+          { letter: "B", text: "economic geography." },
+          { letter: "C", text: "factor abundance theory." },
+          { letter: "D", text: "weather analysis." },
+          { letter: "E", text: "centralized optimization." }
+        ], answer: "B" },
+      { id: "c7-q67", chapter: 7, chapterTitle: "External Economies of Scale and the International Location of Production", section: "7.3", difficulty: "Easy", type: "essay",
+        question: 'What is meant by "a cluster of firms" and what are the three main sources of the economic advantages derived from locating in such a district?',
+        options: [],
+        answer: "A cluster of firms is a geographical concentration of firms in the same industry. Silicon Valley and Bollywood are modern examples. The advantages are (1) specialized suppliers, (2) labor market pooling, and (3) knowledge spillovers." },
+
+      // --- CHAPTER 8 ---
+      { id: "c8-q68", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.1", difficulty: "Easy", type: "mcq",
+        question: "For a monopolist, the marginal revenue curve always lies below the demand curve or the marginal revenue is always less than the price because",
+        options: [
+          { letter: "A", text: "to sell an additional unit, the firm must lower the price of all units." },
+          { letter: "B", text: "to sell an additional unit, the firm must raise the price of all units." },
+          { letter: "C", text: "to sell an additional unit, the firm can keep the price of all units the same." },
+          { letter: "D", text: "to sell an additional unit, the firm can lower the price of just the marginal one." }
+        ], answer: "A" },
+      { id: "c8-q69", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.1", difficulty: "Easy", type: "mcq",
+        question: "A firm in long-run equilibrium under monopolistic competition will earn",
+        options: [
+          { letter: "A", text: "positive oligopoly profits because each firm sells a differentiated product." },
+          { letter: "B", text: "zero economic profits because of free entry." },
+          { letter: "C", text: "negative economic profits because it has economies of scale." },
+          { letter: "D", text: "positive economic profit if it engages in international trade." },
+          { letter: "E", text: "positive monopoly profits because each sells a differentiated product." }
+        ], answer: "B" },
+      { id: "c8-q70", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.1", difficulty: "Easy", type: "mcq",
+        question: "When a country both exports and imports a type of commodity, the country is engaged in",
+        options: [
+          { letter: "A", text: "inter-industry trade." },
+          { letter: "B", text: "an attempt to monopolize the relevant industry." },
+          { letter: "C", text: "increasing returns to scale." },
+          { letter: "D", text: "intra-industry trade." },
+          { letter: "E", text: "imperfect competition." }
+        ], answer: "D" },
+      { id: "c8-q71", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.2", difficulty: "Easy", type: "mcq",
+        question: "If the market for products produced by firms in a monopolistically competitive industry becomes ________, then there will be ________ firms and each firm will produce ________ output and charge a ________ price.",
+        options: [
+          { letter: "A", text: "larger; fewer; more; higher" },
+          { letter: "B", text: "larger; more; less; higher" },
+          { letter: "C", text: "larger; fewer; more; lower" },
+          { letter: "D", text: "larger; more; more; lower" },
+          { letter: "E", text: "larger; more; more; higher" }
+        ], answer: "D" },
+      { id: "c8-q72", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.2", difficulty: "Easy", type: "mcq",
+        question: "Intra-industry trade plays an even more prominent role in the trade of",
+        options: [
+          { letter: "A", text: "manufactured goods among advanced industrial nations." },
+          { letter: "B", text: "labor-intensive goods among less advanced industrial nations." },
+          { letter: "C", text: "intermediate goods among advanced industrial nations." },
+          { letter: "D", text: "agricultural goods among less advanced industrial nations." }
+        ], answer: "A" },
+      { id: "c8-q73", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.3", difficulty: "Easy", type: "mcq",
+        question: "In the model of monopolistic competition, if firms have ________ average cost curves, then opening trade will cause ________ firms to ________ the industry.",
+        options: [
+          { letter: "A", text: "different; more efficient; enter" },
+          { letter: "B", text: "symmetric; less efficient; enter" },
+          { letter: "C", text: "different; less efficient; exit" },
+          { letter: "D", text: "symmetric; less efficient; exit" },
+          { letter: "E", text: "symmetric; more efficient; enter" }
+        ], answer: "C" },
+      { id: "c8-q74", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.3", difficulty: "Easy", type: "mcq",
+        question: "In the model of monopolistic competition, compared to a firm with a higher marginal cost, a firm with a lower marginal cost will set a ________ price, produce ________ output, and earn ________ profits.",
+        options: [
+          { letter: "A", text: "lower; less; less" },
+          { letter: "B", text: "higher; less; more" },
+          { letter: "C", text: "lower; more; more" },
+          { letter: "D", text: "higher; more; more" },
+          { letter: "E", text: "higher; less; less" }
+        ], answer: "C" },
+      { id: "c8-q75", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.4", difficulty: "Easy", type: "mcq",
+        question: "In the model of monopolistic competition, trade costs",
+        options: [
+          { letter: "A", text: "explain why some firms choose not to export." },
+          { letter: "B", text: "raise firms' profitability." },
+          { letter: "C", text: "explain why some firms choose to import." },
+          { letter: "D", text: "associated with national borders increase trade among countries." }
+        ], answer: "A" },
+      { id: "c8-q76", chapter: 8, chapterTitle: "Firms in the Global Economy: Export and Foreign Sourcing Decisions and Multinational Enterprises", section: "8.3", difficulty: "Easy", type: "essay",
+        question: "Who are the winners and losers generated by increased market size among firms in an industry?",
+        options: [],
+        answer: "The low-cost firms thrive and increase their profits and market shares, while the high-cost firms contract and the highest-cost firms exit. These composition changes imply that overall productivity in the industry is increasing as production is concentrated among the more productive (low-cost) firms." }
+    ];
+
+    // =========================================================================
+    // 2. INDEXEDDB STORAGE FOR FULL IMPORTED TEST BANK
+    // =========================================================================
+    const DB_NAME = "Krugman12eTestBankDB";
+    const DB_VERSION = 1;
+    const STORE_NAME = "bankStore";
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB not supported"));
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBankToIDB(questions) {
+      try {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(questions, "fullBank");
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        console.warn("IndexedDB save fallback (memory only):", err);
+        return false;
+      }
+    }
+
+    async function loadBankFromIDB() {
+      try {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const req = tx.objectStore(STORE_NAME).get("fullBank");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        console.warn("IndexedDB load fallback:", err);
+        return null;
+      }
+    }
+
+    async function clearBankInIDB() {
+      try {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete("fullBank");
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_PROGRESS = "krugman12e_progress_v1";
+    const STORAGE_KEY_THEME = "krugman12e_theme_v1";
+
+    let allQuestions = [...DEFAULT_QUESTIONS];
+    let isCustomBank = false;
+
+    // User progress persisted in localStorage
+    let progress = {
+      answers: {},     // { [qId]: { selected: 'A'|null, correct: true|false, essayDraft: '' } }
+      flags: {},       // { [qId]: true }
+      streak: 0
+    };
+
+    // UI Filter & Navigation State
+    let appMode = "practice"; // 'practice' | 'exam'
+    let statsScope = "filtered"; // 'filtered' | 'overall'
+    let selectedChapter = "all"; // 'all' or chapter number
+    let filteredQuestions = [];
+    let currentIndex = 0;
+
+    // Mock Exam State
+    let examState = {
+      active: false,
+      questions: [],
+      userAnswers: {}, // { [qId]: 'A' }
+      currentIdx: 0,
+      totalSeconds: 0,
+      remainingSeconds: 0,
+      timerInterval: null,
+      reviewWrongOnly: false
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          progress.answers = parsed.answers || {};
+          progress.flags = parsed.flags || {};
+          progress.streak = parsed.streak || 0;
+        }
+      } catch (e) {
+        console.warn("Failed to load progress:", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progress));
+      } catch (e) {
+        console.warn("Failed to save progress:", e);
+      }
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      // Theme setup
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+      updateThemeIcons();
+
+      // Load user progress
+      loadProgress();
+
+      // Load imported Test Bank from IndexedDB if exists
+      const storedBank = await loadBankFromIDB();
+      if (storedBank && Array.isArray(storedBank) && storedBank.length > 0) {
+        allQuestions = storedBank;
+        isCustomBank = true;
+      } else {
+        allQuestions = [...DEFAULT_QUESTIONS];
+        isCustomBank = false;
+      }
+
+      // Bind search input
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", () => {
+        document.getElementById("btnClearSearch").classList.toggle("hidden", !searchInput.value);
+        applyFilters();
+      });
+
+      // Bind mobile sidebar button
+      document.getElementById("btnMobileSidebar").addEventListener("click", openMobileSidebar);
+
+      // Drag and drop for PDF modal
+      const dropZone = document.getElementById("pdfDropZone");
+      dropZone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZone.classList.add("border-indigo-500", "bg-indigo-50", "dark:bg-indigo-950/50");
+      });
+      dropZone.addEventListener("dragleave", () => {
+        dropZone.classList.remove("border-indigo-500", "bg-indigo-50", "dark:bg-indigo-950/50");
+      });
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("border-indigo-500", "bg-indigo-50", "dark:bg-indigo-950/50");
+        const file = e.dataTransfer.files[0];
+        if (file) processPdfFile(file);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", handleKeyboardShortcuts);
+
+      // Initial render
+      renderChapterList();
+      applyFilters();
+      updateModalDatasetStatus();
+    }
+
+    // =========================================================================
+    // 5. THEME & UI HELPERS
+    // =========================================================================
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? "dark" : "light");
+      updateThemeIcons();
+    }
+
+    function updateThemeIcons() {
+      const isDark = document.documentElement.classList.contains("dark");
+      document.getElementById("iconSun").classList.toggle("hidden", !isDark);
+      document.getElementById("iconMoon").classList.toggle("hidden", isDark);
+    }
+
+    function openMobileSidebar() {
+      document.getElementById("practiceSidebar").classList.remove("-translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.remove("hidden");
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById("practiceSidebar").classList.add("-translate-x-full");
+      document.getElementById("sidebarBackdrop").classList.add("hidden");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        info: "bg-slate-800 dark:bg-slate-700 text-white",
+        warning: "bg-amber-500 text-white"
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold fade-in ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.3s";
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    let confirmCallback = null;
+    function showConfirm(title, message, onConfirm, okText = "Xác nhận", okColor = "bg-rose-600 hover:bg-rose-700") {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      const okBtn = document.getElementById("confirmOkBtn");
+      okBtn.textContent = okText;
+      okBtn.className = `px-4 py-2 rounded-xl text-sm font-semibold text-white transition ${okColor}`;
+      confirmCallback = onConfirm;
+      okBtn.onclick = () => {
+        closeConfirmModal();
+        if (confirmCallback) confirmCallback();
+      };
+      const modal = document.getElementById("confirmModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById("confirmModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      confirmCallback = null;
+    }
+
+    // =========================================================================
+    // 6. MODE SWITCHING (PRACTICE VS MOCK EXAM)
+    // =========================================================================
+    function switchAppMode(mode) {
+      appMode = mode;
+      const btnP = document.getElementById("btnModePractice");
+      const btnE = document.getElementById("btnModeExam");
+      const activeCls = "bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm";
+      const inactiveCls = "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+
+      if (mode === "practice") {
+        btnP.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${activeCls}`;
+        btnE.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${inactiveCls}`;
+        document.getElementById("practiceView").classList.remove("hidden");
+        document.getElementById("practiceSidebar").classList.remove("lg:hidden");
+        document.getElementById("statsBar").classList.remove("hidden");
+        document.getElementById("examView").classList.add("hidden");
+        renderCurrentQuestion();
+        updateStatsBar();
+      } else {
+        btnE.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${activeCls}`;
+        btnP.className = `px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg transition ${inactiveCls}`;
+        document.getElementById("practiceView").classList.add("hidden");
+        document.getElementById("practiceSidebar").classList.add("lg:hidden");
+        document.getElementById("statsBar").classList.add("hidden");
+        document.getElementById("examView").classList.remove("hidden");
+        closeMobileSidebar();
+        if (!examState.active) {
+          renderExamSetup();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. CHAPTER LIST, FILTERING & STATS
+    // =========================================================================
+    function getChaptersMeta() {
+      const map = new Map();
+      allQuestions.forEach(q => {
+        if (!map.has(q.chapter)) {
+          map.set(q.chapter, { chapter: q.chapter, title: q.chapterTitle || `Chapter ${q.chapter}`, total: 0, correct: 0, wrong: 0 });
+        }
+        const meta = map.get(q.chapter);
+        meta.total++;
+        const ans = progress.answers[q.id];
+        if (ans && typeof ans.correct === "boolean") {
+          if (ans.correct) meta.correct++;
+          else meta.wrong++;
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => a.chapter - b.chapter);
+    }
+
+    function renderChapterList() {
+      const chapters = getChaptersMeta();
+      document.getElementById("chapterCountBadge").textContent = `${chapters.length} chương`;
+      const container = document.getElementById("chapterList");
+
+      // Overall "All Chapters" button
+      const totalAll = allQuestions.length;
+      let corrAll = 0, wrongAll = 0;
+      allQuestions.forEach(q => {
+        const a = progress.answers[q.id];
+        if (a && typeof a.correct === "boolean") {
+          if (a.correct) corrAll++; else wrongAll++;
+        }
+      });
+      const pctAll = totalAll ? Math.round(((corrAll + wrongAll) / totalAll) * 100) : 0;
+
+      let html = `
+        <button onclick="selectChapter('all')" class="w-full text-left p-2.5 rounded-xl border transition ${selectedChapter === 'all' ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-300 dark:border-indigo-700' : 'bg-slate-50/60 dark:bg-slate-800/40 border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold ${selectedChapter === 'all' ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-800 dark:text-slate-200'}">📚 Tất cả các chương</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${totalAll} câu</span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] mt-1">
+            <span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓ ${corrAll}</span>
+            <span class="text-rose-600 dark:text-rose-400 font-semibold">✕ ${wrongAll}</span>
+            <span class="text-slate-400">${pctAll}%</span>
+          </div>
+        </button>
+      `;
+
+      chapters.forEach(ch => {
+        const isSel = selectedChapter === ch.chapter;
+        const cPct = ch.total ? (ch.correct / ch.total) * 100 : 0;
+        const wPct = ch.total ? (ch.wrong / ch.total) * 100 : 0;
+        html += `
+          <button onclick="selectChapter(${ch.chapter})" class="w-full text-left p-2.5 rounded-xl border transition ${isSel ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-300 dark:border-indigo-700' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-semibold line-clamp-2 ${isSel ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-700 dark:text-slate-200'}">
+                Ch. ${ch.chapter}: ${escapeHtml(ch.title)}
+              </span>
+              <span class="text-[11px] font-medium text-slate-400 shrink-0">${ch.total}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex mt-1.5">
+              <div class="bg-emerald-500 h-full" style="width:${cPct}%"></div>
+              <div class="bg-rose-500 h-full" style="width:${wPct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] mt-1 text-slate-400">
+              <span><span class="text-emerald-600 dark:text-emerald-400 font-semibold">✓${ch.correct}</span> · <span class="text-rose-600 dark:text-rose-400 font-semibold">✕${ch.wrong}</span></span>
+              <span>${ch.correct + ch.wrong}/${ch.total}</span>
+            </div>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectChapter(ch) {
+      selectedChapter = ch;
+      renderChapterList();
+      applyFilters();
+      closeMobileSidebar();
+    }
+
+    function applyFilters(preserveCurrentId = false) {
+      const currentId = preserveCurrentId && filteredQuestions[currentIndex] ? filteredQuestions[currentIndex].id : null;
+      const typeVal = document.getElementById("filterType").value;
+      const diffVal = document.getElementById("filterDifficulty").value;
+      const statusVal = document.getElementById("filterStatus").value;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      filteredQuestions = allQuestions.filter(q => {
+        if (selectedChapter !== "all" && q.chapter !== selectedChapter) return false;
+        if (typeVal !== "all" && q.type !== typeVal) return false;
+        if (diffVal !== "all" && (q.difficulty || "").toLowerCase() !== diffVal.toLowerCase()) return false;
+
+        const ans = progress.answers[q.id];
+        const isAnswered = ans && typeof ans.correct === "boolean";
+        if (statusVal === "unanswered" && isAnswered) return false;
+        if (statusVal === "correct" && (!isAnswered || !ans.correct)) return false;
+        if (statusVal === "wrong" && (!isAnswered || ans.correct)) return false;
+        if (statusVal === "flagged" && !progress.flags[q.id]) return false;
+
+        if (query) {
+          const inQ = q.question.toLowerCase().includes(query);
+          const inOpts = (q.options || []).some(o => o.text.toLowerCase().includes(query));
+          const inAns = (q.answer || "").toLowerCase().includes(query);
+          if (!inQ && !inOpts && !inAns) return false;
+        }
+        return true;
+      });
+
+      if (currentId) {
+        const foundIdx = filteredQuestions.findIndex(q => q.id === currentId);
+        currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateStatsBar();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("btnClearSearch").classList.add("hidden");
+      applyFilters();
+    }
+
+    function quickFilterWrong() {
+      document.getElementById("filterStatus").value = "wrong";
+      applyFilters();
+      closeMobileSidebar();
+      if (filteredQuestions.length === 0) {
+        showToast("Tuyệt vời! Hiện không có câu nào làm sai trong phạm vi này.", "success");
+      } else {
+        showToast(`Đang lọc ${filteredQuestions.length} câu làm sai để ôn lại.`, "info");
+      }
+    }
+
+    function shuffleFiltered() {
+      if (filteredQuestions.length <= 1) return;
+      for (let i = filteredQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [filteredQuestions[i], filteredQuestions[j]] = [filteredQuestions[j], filteredQuestions[i]];
+      }
+      currentIndex = 0;
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      closeMobileSidebar();
+      showToast("Đã xáo trộn thứ tự câu hỏi!", "info");
+    }
+
+    function resetAllFilters() {
+      selectedChapter = "all";
+      document.getElementById("filterType").value = "all";
+      document.getElementById("filterDifficulty").value = "all";
+      document.getElementById("filterStatus").value = "all";
+      clearSearch();
+      renderChapterList();
+      applyFilters();
+    }
+
+    function toggleStatsScope() {
+      statsScope = statsScope === "filtered" ? "overall" : "filtered";
+      document.getElementById("btnStatsScope").textContent =
+        statsScope === "filtered" ? "Đang xem: Bộ lọc hiện tại" : "Đang xem: Toàn bộ ngân hàng";
+      updateStatsBar();
+    }
+
+    function updateStatsBar() {
+      const list = statsScope === "filtered" ? filteredQuestions : allQuestions;
+      const total = list.length;
+      let correct = 0, wrong = 0;
+      list.forEach(q => {
+        const a = progress.answers[q.id];
+        if (a && typeof a.correct === "boolean") {
+          if (a.correct) correct++;
+          else wrong++;
+        }
+      });
+      const answered = correct + wrong;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statAnswered").textContent = answered;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("statStreak").textContent = progress.streak;
+
+      const cPct = total > 0 ? (correct / total) * 100 : 0;
+      const wPct = total > 0 ? (wrong / total) * 100 : 0;
+      document.getElementById("barCorrect").style.width = `${cPct}%`;
+      document.getElementById("barWrong").style.width = `${wPct}%`;
+    }
+
+    // =========================================================================
+    // 8. PRACTICE MODE RENDERING & INTERACTION
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const emptyEl = document.getElementById("emptyState");
+      const cardEl = document.getElementById("questionCard");
+      const gridCardEl = document.getElementById("questionGridCard");
+
+      if (filteredQuestions.length === 0) {
+        emptyEl.classList.remove("hidden");
+        cardEl.classList.add("hidden");
+        gridCardEl.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      cardEl.classList.remove("hidden");
+      gridCardEl.classList.remove("hidden");
+
+      const q = filteredQuestions[currentIndex];
+      const ansState = progress.answers[q.id];
+      const isFlagged = !!progress.flags[q.id];
+
+      // Badges
+      document.getElementById("qCounterBadge").textContent = `Câu ${currentIndex + 1} / ${filteredQuestions.length}`;
+      document.getElementById("qChapterBadge").textContent = `Ch. ${q.chapter}${q.section ? ' • ' + q.section : ''}`;
+
+      const diffBadge = document.getElementById("qDifficultyBadge");
+      const diff = q.difficulty || "Moderate";
+      diffBadge.textContent = diff;
+      if (diff === "Easy") {
+        diffBadge.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300";
+      } else if (diff === "Difficult") {
+        diffBadge.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300";
+      } else {
+        diffBadge.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300";
+      }
+
+      document.getElementById("qTypeBadge").textContent = q.type === "mcq" ? "Trắc nghiệm" : "Tự luận";
+
+      // Flag Button
+      const flagBtn = document.getElementById("btnFlagQuestion");
+      document.getElementById("flagIcon").textContent = isFlagged ? "★" : "☆";
+      document.getElementById("flagText").textContent = isFlagged ? "Đã đánh dấu" : "Đánh dấu sao";
+      flagBtn.className = isFlagged
+        ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-amber-100 dark:bg-amber-900/40 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300"
+        : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/20";
+
+      // Question Text
+      document.getElementById("qText").textContent = q.question;
+
+      // MCQ vs Essay
+      const mcqBox = document.getElementById("mcqOptionsContainer");
+      const essayBox = document.getElementById("essayContainer");
+      const feedbackBanner = document.getElementById("feedbackBanner");
+
+      if (q.type === "mcq") {
+        mcqBox.classList.remove("hidden");
+        essayBox.classList.add("hidden");
+
+        const isGraded = ansState && typeof ansState.correct === "boolean";
+        let optsHtml = "";
+        (q.options || []).forEach(opt => {
+          let btnCls = "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30";
+          let badgeCls = "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
+          let statusIcon = "";
+
+          if (isGraded) {
+            const isCorrectOpt = opt.letter === q.answer;
+            const isSelectedOpt = opt.letter === ansState.selected;
+            if (isCorrectOpt) {
+              btnCls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 ring-1 ring-emerald-500";
+              badgeCls = "bg-emerald-600 text-white";
+              statusIcon = `<span class="text-emerald-600 dark:text-emerald-400 font-bold text-base ml-auto">✓</span>`;
+            } else if (isSelectedOpt && !isCorrectOpt) {
+              btnCls = "border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-1 ring-rose-500";
+              badgeCls = "bg-rose-600 text-white";
+              statusIcon = `<span class="text-rose-600 dark:text-rose-400 font-bold text-base ml-auto">✕</span>`;
+            } else {
+              btnCls = "border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 opacity-60";
+            }
+          }
+
+          optsHtml += `
+            <button onclick="selectMcqOption('${opt.letter}')" ${isGraded ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${btnCls}">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeCls}">${opt.letter}</span>
+              <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-snug pt-0.5">${escapeHtml(opt.text)}</span>
+              ${statusIcon}
+            </button>
+          `;
+        });
+        mcqBox.innerHTML = optsHtml;
+
+        // Feedback Banner
+        if (isGraded) {
+          feedbackBanner.classList.remove("hidden");
+          if (ansState.correct) {
+            feedbackBanner.className = "p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 fade-in bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800";
+            document.getElementById("feedbackText").textContent = "Chính xác! 🎉 Bạn đã chọn đúng đáp án.";
+          } else {
+            feedbackBanner.className = "p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 fade-in bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800";
+            document.getElementById("feedbackText").textContent = `Chưa đúng! Đáp án đúng là ${q.answer}.`;
+          }
+        } else {
+          feedbackBanner.classList.add("hidden");
+        }
+      } else {
+        // Essay Question
+        mcqBox.classList.add("hidden");
+        essayBox.classList.remove("hidden");
+
+        document.getElementById("essayInput").value = (ansState && ansState.essayDraft) || "";
+        document.getElementById("modelAnswerText").textContent = q.answer || "(Không có đáp án mẫu)";
+        document.getElementById("modelAnswerBox").classList.add("hidden");
+        document.getElementById("btnToggleModelAnswer").textContent = "👁️ Xem đáp án mẫu";
+
+        if (ansState && typeof ansState.correct === "boolean") {
+          feedbackBanner.classList.remove("hidden");
+          if (ansState.correct) {
+            feedbackBanner.className = "p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 fade-in bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800";
+            document.getElementById("feedbackText").textContent = "✅ Bạn đã đánh dấu: Đã nắm vững câu tự luận này.";
+          } else {
+            feedbackBanner.className = "p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-2 fade-in bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800";
+            document.getElementById("feedbackText").textContent = "❌ Bạn đã đánh dấu: Cần ôn lại câu tự luận này.";
+          }
+        } else {
+          feedbackBanner.classList.add("hidden");
+        }
+      }
+
+      // Prev / Next disabled states
+      document.getElementById("btnPrevQ").disabled = currentIndex <= 0;
+      document.getElementById("btnNextQ").disabled = currentIndex >= filteredQuestions.length - 1;
+
+      // Highlight active tile in grid
+      highlightActiveGridTile();
+    }
+
+    function selectMcqOption(letter) {
+      const q = filteredQuestions[currentIndex];
+      if (!q || q.type !== "mcq") return;
+      const existing = progress.answers[q.id];
+      if (existing && typeof existing.correct === "boolean") return;
+
+      const isCorrect = letter === q.answer;
+      progress.answers[q.id] = { selected: letter, correct: isCorrect };
+      progress.streak = isCorrect ? progress.streak + 1 : 0;
+
+      saveProgress();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      renderChapterList();
+      updateStatsBar();
+    }
+
+    function saveEssayDraft() {
+      const q = filteredQuestions[currentIndex];
+      if (!q || q.type !== "essay") return;
+      const text = document.getElementById("essayInput").value;
+      progress.answers[q.id] = { ...(progress.answers[q.id] || {}), essayDraft: text };
+      saveProgress();
+    }
+
+    function toggleModelAnswer() {
+      const box = document.getElementById("modelAnswerBox");
+      const btn = document.getElementById("btnToggleModelAnswer");
+      const isHidden = box.classList.toggle("hidden");
+      btn.textContent = isHidden ? "👁️ Xem đáp án mẫu" : "🙈 Ẩn đáp án mẫu";
+    }
+
+    function gradeEssay(isMastered) {
+      const q = filteredQuestions[currentIndex];
+      if (!q || q.type !== "essay") return;
+      progress.answers[q.id] = {
+        ...(progress.answers[q.id] || {}),
+        correct: isMastered
+      };
+      progress.streak = isMastered ? progress.streak + 1 : 0;
+      saveProgress();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      renderChapterList();
+      updateStatsBar();
+    }
+
+    function retryCurrentQuestion() {
+      const q = filteredQuestions[currentIndex];
+      if (!q) return;
+      if (q.type === "essay") {
+        const draft = (progress.answers[q.id] && progress.answers[q.id].essayDraft) || "";
+        progress.answers[q.id] = { essayDraft: draft };
+      } else {
+        delete progress.answers[q.id];
+      }
+      saveProgress();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      renderChapterList();
+      updateStatsBar();
+    }
+
+    function toggleFlagCurrent() {
+      const q = filteredQuestions[currentIndex];
+      if (!q) return;
+      if (progress.flags[q.id]) delete progress.flags[q.id];
+      else progress.flags[q.id] = true;
+      saveProgress();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < filteredQuestions.length) {
+        currentIndex = idx;
+        renderCurrentQuestion();
+        document.getElementById("questionCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function renderQuestionGrid() {
+      document.getElementById("gridCount").textContent = filteredQuestions.length;
+      const grid = document.getElementById("questionGrid");
+      let html = "";
+      filteredQuestions.forEach((q, idx) => {
+        const ans = progress.answers[q.id];
+        const isFlagged = !!progress.flags[q.id];
+        const isActive = idx === currentIndex;
+
+        let colorCls = "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+        if (ans && typeof ans.correct === "boolean") {
+          colorCls = ans.correct
+            ? "bg-emerald-500 text-white hover:bg-emerald-600"
+            : "bg-rose-500 text-white hover:bg-rose-600";
+        }
+        const ringCls = isActive ? "ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900 font-extrabold" : "font-semibold";
+
+        html += `
+          <button id="grid-tile-${idx}" onclick="jumpToQuestion(${idx})" class="relative h-8 rounded-lg text-xs transition flex items-center justify-center ${colorCls} ${ringCls}">
+            ${idx + 1}
+            ${isFlagged ? '<span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-amber-400 border border-white dark:border-slate-900"></span>' : ''}
+          </button>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function highlightActiveGridTile() {
+      document.querySelectorAll("#questionGrid button").forEach((btn, idx) => {
+        if (idx === currentIndex) {
+          btn.classList.add("ring-2", "ring-indigo-500", "ring-offset-1", "dark:ring-offset-slate-900", "font-extrabold");
+        } else {
+          btn.classList.remove("ring-2", "ring-indigo-500", "ring-offset-1", "dark:ring-offset-slate-900", "font-extrabold");
+        }
+      });
+    }
+
+    // Keyboard Shortcuts
+    function handleKeyboardShortcuts(e) {
+      if (appMode !== "practice") return;
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (!document.getElementById("pdfModal").classList.contains("hidden")) return;
+      if (!document.getElementById("confirmModal").classList.contains("hidden")) return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQuestion();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        toggleFlagCurrent();
+      } else {
+        const keyMap = { "a": "A", "b": "B", "c": "C", "d": "D", "e": "E", "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+        const letter = keyMap[e.key.toLowerCase()];
+        if (letter) {
+          const q = filteredQuestions[currentIndex];
+          if (q && q.type === "mcq" && (q.options || []).some(o => o.letter === letter)) {
+            selectMcqOption(letter);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. RESET PROGRESS ACTIONS
+    // =========================================================================
+    function confirmResetChapter() {
+      const label = selectedChapter === "all" ? "tất cả các chương" : `Chương ${selectedChapter}`;
+      showConfirm(
+        "Reset tiến độ chương",
+        `Bạn có chắc muốn xóa toàn bộ lịch sử làm bài của ${label}?`,
+        () => {
+          allQuestions.forEach(q => {
+            if (selectedChapter === "all" || q.chapter === selectedChapter) {
+              delete progress.answers[q.id];
+            }
+          });
+          progress.streak = 0;
+          saveProgress();
+          renderChapterList();
+          applyFilters();
+          showToast(`Đã reset tiến độ ${label}.`, "info");
+        }
+      );
+    }
+
+    function confirmResetAll() {
+      showConfirm(
+        "Reset toàn bộ tiến độ",
+        "Hành động này sẽ xóa toàn bộ câu đã làm, chuỗi trả lời đúng và các đánh dấu sao. Bạn có chắc chắn?",
+        () => {
+          progress = { answers: {}, flags: {}, streak: 0 };
+          saveProgress();
+          renderChapterList();
+          applyFilters();
+          showToast("Đã reset toàn bộ tiến độ ôn tập.", "info");
+        }
+      );
+    }
+
+    // =========================================================================
+    // 10. MOCK EXAM MODE
+    // =========================================================================
+    function renderExamSetup() {
+      document.getElementById("examSetupScreen").classList.remove("hidden");
+      document.getElementById("examActiveScreen").classList.add("hidden");
+      document.getElementById("examResultsScreen").classList.add("hidden");
+
+      const chapters = getChaptersMeta();
+      const box = document.getElementById("examChapterCheckboxes");
+      let html = "";
+      chapters.forEach(ch => {
+        const mcqCount = allQuestions.filter(q => q.chapter === ch.chapter && q.type === "mcq").length;
+        html += `
+          <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 cursor-pointer text-xs">
+            <input type="checkbox" class="exam-ch-cb rounded text-indigo-600 focus:ring-indigo-500" value="${ch.chapter}" checked onchange="updateExamAvailableInfo()" />
+            <span class="truncate text-slate-700 dark:text-slate-200 font-medium">Ch. ${ch.chapter}: ${escapeHtml(ch.title)}</span>
+            <span class="ml-auto text-slate-400 shrink-0">(${mcqCount})</span>
+          </label>
+        `;
+      });
+      box.innerHTML = html;
+      updateExamAvailableInfo();
+    }
+
+    function selectAllExamChapters(checked) {
+      document.querySelectorAll(".exam-ch-cb").forEach(cb => cb.checked = checked);
+      updateExamAvailableInfo();
+    }
+
+    function getSelectedExamPool() {
+      const selectedChs = new Set(
+        Array.from(document.querySelectorAll(".exam-ch-cb:checked")).map(cb => parseInt(cb.value, 10))
+      );
+      return allQuestions.filter(q => q.type === "mcq" && selectedChs.has(q.chapter));
+    }
+
+    function updateExamAvailableInfo() {
+      const pool = getSelectedExamPool();
+      document.getElementById("examAvailableInfo").textContent = `Hiện có ${pool.length} câu trắc nghiệm khả dụng từ các chương đã chọn.`;
+    }
+
+    function startMockExam() {
+      const pool = getSelectedExamPool();
+      if (pool.length === 0) {
+        showToast("Vui lòng chọn ít nhất 1 chương có câu hỏi trắc nghiệm!", "warning");
+        return;
+      }
+      const requested = parseInt(document.getElementById("examNumQuestions").value, 10);
+      const count = Math.min(requested, pool.length);
+      const minutes = parseInt(document.getElementById("examDuration").value, 10);
+
+      // Shuffle pool & slice
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      examState = {
+        active: true,
+        questions: shuffled.slice(0, count),
+        userAnswers: {},
+        currentIdx: 0,
+        totalSeconds: minutes * 60,
+        remainingSeconds: minutes * 60,
+        timerInterval: null,
+        reviewWrongOnly: false
+      };
+
+      document.getElementById("examSetupScreen").classList.add("hidden");
+      document.getElementById("examActiveScreen").classList.remove("hidden");
+      document.getElementById("examResultsScreen").classList.add("hidden");
+
+      startExamTimer();
+      renderExamQuestion();
+      renderExamGrid();
+    }
+
+    function startExamTimer() {
+      clearInterval(examState.timerInterval);
+      updateExamTimerDisplay();
+      examState.timerInterval = setInterval(() => {
+        examState.remainingSeconds--;
+        updateExamTimerDisplay();
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(examState.timerInterval);
+          showToast("Hết giờ làm bài! Hệ thống tự động nộp bài.", "warning");
+          finishMockExam();
+        }
+      }, 1000);
+    }
+
+    function updateExamTimerDisplay() {
+      const m = Math.floor(examState.remainingSeconds / 60);
+      const s = examState.remainingSeconds % 60;
+      const el = document.getElementById("examTimerDisplay");
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      if (examState.remainingSeconds <= 60) {
+        el.className = "px-3.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-mono font-bold text-sm animate-pulse";
+      } else {
+        el.className = "px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-mono font-bold text-sm";
+      }
+    }
+
+    function renderExamQuestion() {
+      const q = examState.questions[examState.currentIdx];
+      const total = examState.questions.length;
+      const answeredCount = Object.keys(examState.userAnswers).length;
+
+      document.getElementById("examProgressBadge").textContent = `Câu ${examState.currentIdx + 1} / ${total}`;
+      document.getElementById("examAnsweredCount").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("examQMeta").textContent = `Ch. ${q.chapter}${q.section ? ' • ' + q.section : ''} • ${q.difficulty || 'Moderate'}`;
+      document.getElementById("examQText").textContent = q.question;
+
+      const selected = examState.userAnswers[q.id];
+      let html = "";
+      (q.options || []).forEach(opt => {
+        const isSel = selected === opt.letter;
+        html += `
+          <button onclick="selectExamOption('${opt.letter}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${isSel ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800'}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSel ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">${opt.letter}</span>
+            <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100 pt-0.5">${escapeHtml(opt.text)}</span>
+          </button>
+        `;
+      });
+      document.getElementById("examOptionsContainer").innerHTML = html;
+
+      document.getElementById("btnExamPrev").disabled = examState.currentIdx <= 0;
+      document.getElementById("btnExamNext").disabled = examState.currentIdx >= total - 1;
+      renderExamGrid();
+    }
+
+    function selectExamOption(letter) {
+      const q = examState.questions[examState.currentIdx];
+      examState.userAnswers[q.id] = letter;
+      renderExamQuestion();
+    }
+
+    function examPrev() {
+      if (examState.currentIdx > 0) {
+        examState.currentIdx--;
+        renderExamQuestion();
+      }
+    }
+
+    function examNext() {
+      if (examState.currentIdx < examState.questions.length - 1) {
+        examState.currentIdx++;
+        renderExamQuestion();
+      }
+    }
+
+    function renderExamGrid() {
+      const grid = document.getElementById("examGrid");
+      let html = "";
+      examState.questions.forEach((q, idx) => {
+        const isAns = !!examState.userAnswers[q.id];
+        const isCurr = idx === examState.currentIdx;
+        html += `
+          <button onclick="examState.currentIdx=${idx};renderExamQuestion();" class="h-8 rounded-lg text-xs font-semibold transition ${isAns ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'} ${isCurr ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900' : ''}">
+            ${idx + 1}
+          </button>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    function confirmSubmitExam() {
+      const total = examState.questions.length;
+      const answered = Object.keys(examState.userAnswers).length;
+      const unanswered = total - answered;
+      const msg = unanswered > 0
+        ? `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài chứ?`
+        : "Bạn đã hoàn thành tất cả các câu hỏi. Xác nhận nộp bài ngay?";
+      showConfirm("Nộp bài thi thử", msg, finishMockExam, "Nộp bài ngay", "bg-emerald-600 hover:bg-emerald-700");
+    }
+
+    function finishMockExam() {
+      clearInterval(examState.timerInterval);
+      examState.active = false;
+
+      const total = examState.questions.length;
+      let correct = 0;
+      const byChapter = new Map();
+
+      examState.questions.forEach(q => {
+        const sel = examState.userAnswers[q.id];
+        const isCorr = sel === q.answer;
+        if (isCorr) correct++;
+
+        if (!byChapter.has(q.chapter)) {
+          byChapter.set(q.chapter, { chapter: q.chapter, title: q.chapterTitle, total: 0, correct: 0 });
+        }
+        const entry = byChapter.get(q.chapter);
+        entry.total++;
+        if (isCorr) entry.correct++;
+      });
+
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const usedSec = Math.max(0, examState.totalSeconds - examState.remainingSeconds);
+      const um = Math.floor(usedSec / 60);
+      const us = usedSec % 60;
+
+      document.getElementById("resScore").textContent = `${correct} / ${total}`;
+      document.getElementById("resPercent").textContent = `${pct}%`;
+      document.getElementById("resTimeUsed").textContent = `${String(um).padStart(2, "0")}:${String(us).padStart(2, "0")}`;
+
+      // Chapter breakdown
+      const bdEl = document.getElementById("resChapterBreakdown");
+      let bdHtml = "";
+      Array.from(byChapter.values()).sort((a, b) => a.chapter - b.chapter).forEach(ch => {
+        const chPct = Math.round((ch.correct / ch.total) * 100);
+        bdHtml += `
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-700 dark:text-slate-200">Ch. ${ch.chapter}: ${escapeHtml(ch.title)}</span>
+              <span class="${chPct >= 70 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ch.correct}/${ch.total} (${chPct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${chPct >= 70 ? 'bg-emerald-500' : 'bg-rose-500'}" style="width:${chPct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+      bdEl.innerHTML = bdHtml;
+
+      document.getElementById("examActiveScreen").classList.add("hidden");
+      document.getElementById("examResultsScreen").classList.remove("hidden");
+      renderExamReviewList();
+    }
+
+    function toggleExamReviewWrongOnly() {
+      examState.reviewWrongOnly = !examState.reviewWrongOnly;
+      document.getElementById("btnToggleReviewWrong").textContent =
+        examState.reviewWrongOnly ? "Xem tất cả các câu" : "Chỉ xem câu làm sai";
+      renderExamReviewList();
+    }
+
+    function renderExamReviewList() {
+      const listEl = document.getElementById("examReviewList");
+      let html = "";
+      examState.questions.forEach((q, idx) => {
+        const sel = examState.userAnswers[q.id];
+        const isCorr = sel === q.answer;
+        if (examState.reviewWrongOnly && isCorr) return;
+
+        html += `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border ${isCorr ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'} p-4 sm:p-5 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold">
+              <span class="text-slate-500 dark:text-slate-400">Câu ${idx + 1} • Ch. ${q.chapter}</span>
+              <span class="px-2.5 py-0.5 rounded-full ${isCorr ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'}">
+                ${isCorr ? '✓ Đúng' : (sel ? `✕ Sai (Chọn ${sel} · Đáp án ${q.answer})` : `✕ Chưa làm (Đáp án ${q.answer})`)}
+              </span>
+            </div>
+            <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white">${escapeHtml(q.question)}</p>
+            <div class="space-y-1 pt-1">
+              ${(q.options || []).map(o => {
+                const isRight = o.letter === q.answer;
+                const isPicked = o.letter === sel;
+                let cls = "text-slate-600 dark:text-slate-400";
+                if (isRight) cls = "text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-lg";
+                else if (isPicked && !isRight) cls = "text-rose-700 dark:text-rose-300 font-semibold bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1 rounded-lg line-through";
+                return `<div class="text-xs sm:text-sm ${cls}">${o.letter}) ${escapeHtml(o.text)}</div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html || `<div class="text-center text-sm text-slate-500 py-6">Không có câu nào làm sai! 🎉</div>`;
+    }
+
+    function resetExamToSetup() {
+      examState.active = false;
+      clearInterval(examState.timerInterval);
+      renderExamSetup();
+    }
+
+    // =========================================================================
+    // 11. BUILT-IN 270-PAGE PDF IMPORTER (PDF.JS) & JSON BACKUP
+    // =========================================================================
+    function openPdfModal() {
+      updateModalDatasetStatus();
+      const modal = document.getElementById("pdfModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePdfModal() {
+      const modal = document.getElementById("pdfModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateModalDatasetStatus() {
+      const chCount = getChaptersMeta().length;
+      const mcqCount = allQuestions.filter(q => q.type === "mcq").length;
+      const essayCount = allQuestions.filter(q => q.type === "essay").length;
+      document.getElementById("modalDatasetStatus").textContent =
+        `${allQuestions.length} câu (${mcqCount} Trắc nghiệm, ${essayCount} Tự luận • ${chCount} chương)${isCustomBank ? ' — Đã nạp từ PDF/JSON' : ' — Bộ mặc định'}`;
+    }
+
+    function handlePdfFileSelect(e) {
+      const file = e.target.files[0];
+      if (file) processPdfFile(file);
+      e.target.value = "";
+    }
+
+    // Noise line patterns to strip (Stuvia / Pearson footers & page numbers)
+    const NOISE_PATTERNS = [
+      /Stuvia\.com/i,
+      /Copyright\s*©/i,
+      /Downloaded by:/i,
+      /Distribution of this document/i,
+      /Want to earn/i,
+      /extra per year\?/i,
+      /^International Economics:\s*Theory and Policy/i,
+      /^\d{1,3}$/
+    ];
+
+    function isNoiseLine(line) {
+      return NOISE_PATTERNS.some(rx => rx.test(line));
+    }
+
+    async function processPdfFile(file) {
+      if (typeof pdfjsLib === "undefined") {
+        showToast("Không thể tải thư viện PDF.js. Vui lòng kiểm tra kết nối mạng.", "error");
+        return;
+      }
+      if (!file.name.toLowerCase().endsWith(".pdf")) {
+        showToast("Vui lòng chọn đúng định dạng file .pdf", "warning");
+        return;
+      }
+
+      const progressBox = document.getElementById("pdfProgressBox");
+      const progressText = document.getElementById("pdfProgressText");
+      const progressPercent = document.getElementById("pdfProgressPercent");
+      const progressBar = document.getElementById("pdfProgressBar");
+
+      progressBox.classList.remove("hidden");
+      progressText.textContent = "Đang đọc file PDF...";
+      progressPercent.textContent = "0%";
+      progressBar.style.width = "0%";
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const numPages = pdf.numPages;
+        const allLines = [];
+
+        for (let p = 1; p <= numPages; p++) {
+          const pct = Math.round((p / numPages) * 90);
+          progressText.textContent = `Đang trích xuất trang ${p} / ${numPages}...`;
+          progressPercent.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+
+          // Group text items by Y coordinate (within 3px tolerance)
+          const rows = [];
+          for (const item of content.items) {
+            const str = item.str;
+            if (!str || !str.trim()) continue;
+            const x = item.transform[4];
+            const y = item.transform[5];
+
+            let row = rows.find(r => Math.abs(r.y - y) <= 3);
+            if (!row) {
+              row = { y, items: [] };
+              rows.push(row);
+            }
+            row.items.push({ x, str });
+          }
+
+          // Sort rows top-to-bottom (descending Y), items left-to-right (ascending X)
+          rows.sort((a, b) => b.y - a.y);
+          for (const row of rows) {
+            row.items.sort((a, b) => a.x - b.x);
+            const lineText = row.items.map(i => i.str).join(" ").replace(/\s+/g, " ").trim();
+            if (lineText && !isNoiseLine(lineText)) {
+              allLines.push(lineText);
+            }
+          }
+        }
+
+        progressText.textContent = "Đang phân tích cấu trúc câu hỏi & đáp án...";
+        progressPercent.textContent = "95%";
+        progressBar.style.width = "95%";
+
+        const parsedQuestions = parseKrugmanLines(allLines);
+
+        if (parsedQuestions.length === 0) {
+          showToast("Không trích xuất được câu hỏi nào. Vui lòng kiểm tra lại file PDF.", "error");
+          progressBox.classList.add("hidden");
+          return;
+        }
+
+        allQuestions = parsedQuestions;
+        isCustomBank = true;
+        await saveBankToIDB(allQuestions);
+
+        progressText.textContent = `Hoàn tất! Đã nạp ${parsedQuestions.length} câu hỏi.`;
+        progressPercent.textContent = "100%";
+        progressBar.style.width = "100%";
+
+        selectedChapter = "all";
+        renderChapterList();
+        applyFilters();
+        updateModalDatasetStatus();
+        showToast(`Nạp thành công ${parsedQuestions.length} câu hỏi từ PDF!`, "success");
+
+        setTimeout(() => {
+          progressBox.classList.add("hidden");
+          closePdfModal();
+        }, 1200);
+      } catch (err) {
+        console.error("PDF parse error:", err);
+        showToast("Lỗi khi đọc file PDF: " + (err.message || "Không xác định"), "error");
+        progressBox.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Parses cleaned lines from Pearson Krugman 12e Test Bank into structured question objects.
+     */
+    function parseKrugmanLines(lines) {
+      const questions = [];
+      let currentChapter = 1;
+      let currentChapterTitle = "Introduction";
+      let currentSection = "";
+      let currentQ = null;
+      let state = "idle"; // 'question' | 'option' | 'answer'
+
+      const rxChapter = /^Chapter\s+(\d+)\s+(.+)/i;
+      const rxChapterRange = /^Chapter\s+\d+\s*[-–]\s*\d+/i;
+      const rxSection = /^(\d+\.\d+)\s+(.+)/;
+      const rxQuestion = /^(\d+)\)\s+(.+)/;
+      const rxOption = /^([A-E])\s*\)\s*(.*)/;
+      const rxAnswer = /^Answer:\s*(.*)/i;
+      const rxDifficulty = /^Difficulty:\s*(Easy|Moderate|Difficult)/i;
+      const rxAACSB = /^AACSB:\s*(.+)/i;
+
+      function flushQuestion() {
+        if (!currentQ) return;
+        currentQ.question = currentQ.question.trim();
+        currentQ.answer = currentQ.answer.trim();
+        if (currentQ.options.length > 0 && /^[A-E]$/i.test(currentQ.answer)) {
+          currentQ.type = "mcq";
+          currentQ.answer = currentQ.answer.toUpperCase();
+        } else {
+          currentQ.type = "essay";
+          currentQ.options = [];
+        }
+        if (currentQ.question.length > 5 && currentQ.answer.length > 0) {
+          questions.push(currentQ);
+        }
+        currentQ = null;
+        state = "idle";
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+
+        // Ignore "Chapter 1-22" header
+        if (rxChapterRange.test(line)) continue;
+
+        // Chapter heading
+        const mCh = line.match(rxChapter);
+        if (mCh) {
+          flushQuestion();
+          currentChapter = parseInt(mCh[1], 10);
+          currentChapterTitle = mCh[2].trim();
+          currentSection = "";
+          continue;
+        }
+
+        // Section heading
+        const mSec = line.match(rxSection);
+        if (mSec && state !== "question" && state !== "option") {
+          flushQuestion();
+          currentSection = mSec[1];
+          continue;
+        }
+
+        // Question start
+        const mQ = line.match(rxQuestion);
+        if (mQ) {
+          flushQuestion();
+          const qNum = mQ[1];
+          currentQ = {
+            id: `pdf-c${currentChapter}-q${qNum}-${questions.length + 1}`,
+            chapter: currentChapter,
+            chapterTitle: currentChapterTitle,
+            section: currentSection,
+            difficulty: "Moderate",
+            type: "mcq",
+            question: mQ[2].trim(),
+            options: [],
+            answer: ""
+          };
+          state = "question";
+          continue;
+        }
+
+        if (!currentQ) continue;
+
+        // Metadata: Difficulty
+        const mDiff = line.match(rxDifficulty);
+        if (mDiff) {
+          const d = mDiff[1];
+          currentQ.difficulty = d.charAt(0).toUpperCase() + d.slice(1).toLowerCase();
+          state = "idle";
+          continue;
+        }
+
+        // Metadata: AACSB (ignore & end answer capture)
+        if (rxAACSB.test(line)) {
+          state = "idle";
+          continue;
+        }
+
+        // Answer line
+        const mAns = line.match(rxAnswer);
+        if (mAns) {
+          currentQ.answer = mAns[1].trim();
+          state = "answer";
+          continue;
+        }
+
+        // MCQ Option line
+        const mOpt = line.match(rxOption);
+        if (mOpt && (state === "question" || state === "option")) {
+          currentQ.options.push({
+            letter: mOpt[1].toUpperCase(),
+            text: mOpt[2].trim()
+          });
+          state = "option";
+          continue;
+        }
+
+        // Continuation lines
+        if (state === "question") {
+          currentQ.question += " " + line;
+        } else if (state === "option" && currentQ.options.length > 0) {
+          currentQ.options[currentQ.options.length - 1].text += " " + line;
+        } else if (state === "answer") {
+          currentQ.answer += (currentQ.answer ? " " : "") + line;
+        }
+      }
+
+      flushQuestion();
+      return questions;
+    }
+
+    // JSON Export / Import / Restore Default
+    function exportQuestionsJSON() {
+      const dataStr = JSON.stringify(allQuestions, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `krugman-12e-testbank-${allQuestions.length}q.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất file JSON thành công!", "success");
+    }
+
+    function importQuestionsJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].question) {
+            throw new Error("Cấu trúc JSON không hợp lệ.");
+          }
+          allQuestions = parsed;
+          isCustomBank = true;
+          await saveBankToIDB(allQuestions);
+          selectedChapter = "all";
+          renderChapterList();
+          applyFilters();
+          updateModalDatasetStatus();
+          showToast(`Đã nhập ${parsed.length} câu hỏi từ JSON!`, "success");
+          closePdfModal();
+        } catch (err) {
+          showToast("Lỗi nhập JSON: " + err.message, "error");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function confirmRestoreDefault() {
+      showConfirm(
+        "Khôi phục bộ câu mặc định",
+        "Bạn muốn quay lại bộ 76 câu hỏi mặc định (Chương 1–8) và xóa bộ câu hỏi đã nạp từ PDF?",
+        async () => {
+          await clearBankInIDB();
+          allQuestions = [...DEFAULT_QUESTIONS];
+          isCustomBank = false;
+          selectedChapter = "all";
+          renderChapterList();
+          applyFilters();
+          updateModalDatasetStatus();
+          showToast("Đã khôi phục bộ 76 câu hỏi mặc định.", "info");
+          closePdfModal();
+        },
+        "Khôi phục",
+        "bg-amber-600 hover:bg-amber-700"
+      );
+    }
+
+    // Utility: Escape HTML
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Start app on load
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
